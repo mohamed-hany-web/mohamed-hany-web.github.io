@@ -151,7 +151,7 @@ var MODELS=[
  {id:'brow',name:'BROW 08',type:'Browline',cat:'Classic',style:'brow',a:.6,b:.42,rim:.1,metal:false,price:'$360',rt:4.8,rv:803}
 ];
 var REVIEWS=[['Layla M.','Cairo','The reflections on the mirror lens are unreal. Feels like a luxury house piece.'],['Omar K.','Dubai','Light, balanced, and the finish does not show fingerprints. Worth every dollar.'],['Sara A.','Alexandria','Got compliments the same day. The black frame looks sharp on everyone.']];
-var FRAMES=[{n:'Onyx',c:0x0a0a0b},{n:'Gold',c:0xc9a24b},{n:'Gunmetal',c:0x6b6f75},{n:'Havana',c:0x4a230d}];
+var FRAMES=[{n:'Onyx',c:0x050506},{n:'Gold',c:0xc9a24b},{n:'Gunmetal',c:0x6b6f75},{n:'Havana',c:0x4a230d}];
 var LENSES=[{n:'Rose',c:0x6d2a43,m:0,o:.76},{n:'Green G15',c:0x14301b,m:0,o:.82},{n:'Smoke',c:0x0c0c0e,m:0,o:.82},{n:'Amber',c:0x6b3f0c,m:0,o:.78},{n:'Ocean',c:0x0b2c4d,m:0,o:.78},{n:'Mirror',c:0xb9b3a6,m:.95,o:.96}];
 function hex(c){return '#'+('000000'+c.toString(16)).slice(-6)}
 
@@ -172,7 +172,7 @@ function lensPts(m,side){
 function scalePts(pts,m,r){return pts.map(function(v){return new THREE.Vector2(v.x*(m.a+r)/m.a,v.y*(m.b+r)/m.b)})}
 function buildGlasses(m,fc,lc){
  var g=new THREE.Group(),gap=.12,r=m.rim,mats={};
- mats.frame=new THREE.MeshPhysicalMaterial({color:fc,metalness:m.metal?.95:.05,roughness:m.metal?.28:.22,clearcoat:m.metal?0:1,clearcoatRoughness:.08,envMapIntensity:.9});
+ mats.frame=new THREE.MeshPhysicalMaterial({color:fc,metalness:m.metal?.95:.05,roughness:m.metal?.28:.22,clearcoat:m.metal?0:1,clearcoatRoughness:.08,envMapIntensity:.7});
  mats.lens=new THREE.MeshPhysicalMaterial({color:lc.c,metalness:lc.m,roughness:.04,transparent:true,opacity:lc.o,envMapIntensity:1.1,clearcoat:1,side:THREE.DoubleSide});
  [-1,1].forEach(function(side){
   var inner=lensPts(m,side),outer=scalePts(inner,m,r);
@@ -212,7 +212,7 @@ function mkStage(canvas,fov){
  r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;r.outputEncoding=THREE.sRGBEncoding;
  var s=new THREE.Scene();s.environment=envTex(r);
  var cam=new THREE.PerspectiveCamera(fov||28,1,.1,50);cam.position.set(0,0,7);
- var l1=new THREE.PointLight(0xc9a24b,3,20);l1.position.set(-3,2,3);s.add(l1);
+ var l1=new THREE.PointLight(0xc9a24b,1.1,20);l1.position.set(-3,2,3);s.add(l1);
  var l2=new THREE.PointLight(0x7fa8ff,1.6,20);l2.position.set(3,-1,2);s.add(l2);
  var l3=new THREE.DirectionalLight(0xffffff,.9);l3.position.set(0,3,4);s.add(l3);
  function size(){var w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();var f=Math.min(1,cam.aspect/1.25);cam.position.z=7/f}
@@ -227,8 +227,8 @@ try{
  ts.toneMapping=THREE.ACESFilmicToneMapping;ts.toneMappingExposure=.95;ts.outputEncoding=THREE.sRGBEncoding;ts.setSize(900,560,false);
  var tsc=new THREE.Scene();tsc.environment=envTex(ts);
  var tcam=new THREE.PerspectiveCamera(28,900/560,.1,50);tcam.position.set(0,0,8.2);
- var a1=new THREE.PointLight(0xc9a24b,3,20);a1.position.set(-3,2,3);tsc.add(a1);var a2=new THREE.PointLight(0x7fa8ff,1.6,20);a2.position.set(3,-1,2);tsc.add(a2);var a3=new THREE.DirectionalLight(0xffffff,.9);a3.position.set(0,3,4);tsc.add(a3);
- MODELS.forEach(function(m,i){var g=buildGlasses(m,[0x0a0a0b,0xc9a24b,0x6b6f75,0x4a230d,0x0a0a0b,0xc9a24b,0x0a0a0b,0x4a230d][i],LENSES[[2,3,5,0,4,5,1,2][i]]);g.rotation.set(.12,-.55,0);tsc.add(g);ts.render(tsc,tcam);thumbs[m.id]=tc.toDataURL('image/png');tsc.remove(g)});
+ var a1=new THREE.PointLight(0xc9a24b,1.1,20);a1.position.set(-3,2,3);tsc.add(a1);var a2=new THREE.PointLight(0x7fa8ff,1.6,20);a2.position.set(3,-1,2);tsc.add(a2);var a3=new THREE.DirectionalLight(0xffffff,.9);a3.position.set(0,3,4);tsc.add(a3);
+ MODELS.forEach(function(m,i){var g=buildGlasses(m,[0x050506,0xc9a24b,0x6b6f75,0x4a230d,0x050506,0xc9a24b,0x050506,0x4a230d][i],LENSES[[2,3,5,0,4,5,1,2][i]]);g.rotation.set(.12,-.55,0);tsc.add(g);ts.render(tsc,tcam);thumbs[m.id]=tc.toDataURL('image/png');tsc.remove(g)});
  ts.dispose();ts.forceContextLoss&&ts.forceContextLoss();
 }catch(e){window.__err.push('thumbs '+e.message)}
 
