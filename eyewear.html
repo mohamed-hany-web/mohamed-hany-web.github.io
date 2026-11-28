@@ -31,7 +31,7 @@ section{position:relative;background:#050505}
 .coll{padding:8vh 5vw 16vh}
 .coll h2{font:300 min(8vw,120px)/1 'Cormorant Garamond',serif;margin-bottom:6vh;display:flex;justify-content:space-between;align-items:flex-end}
 .coll h2 small{font:400 11px Manrope;letter-spacing:.3em;text-transform:uppercase;color:#a9a39a;max-width:240px;text-align:right;line-height:2}
-.chips{display:flex;gap:12px;margin-bottom:5vh;flex-wrap:wrap;align-items:center}.chips label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#7c766c;margin-right:6px}
+.chips{display:flex;gap:12px;margin-bottom:3vh;flex-wrap:wrap;align-items:center;position:sticky;top:78px;z-index:15;background:#050505;padding:14px 0}.chips label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#7c766c;margin-right:6px}
 .chips button{background:none;border:1px solid rgba(239,233,223,.25);color:#efe9df;padding:11px 24px;border-radius:40px;font:400 11px Manrope;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:.3s}
 .chips button.on,.chips button:hover{background:#c9a24b;border-color:#c9a24b;color:#050505}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw}
@@ -164,14 +164,14 @@ var $=function(s){return document.querySelector(s)};
 function px(id,w){return 'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w='+w}
 var LN={Smoke:'#1a1a1d',Amber:'#a8652a',Gradient:'#8d5470',Mirror:'#b9b3a6',Clear:'#bcd0da',Rose:'#b05d7d'};
 var M=[
- {n:'ZENITH 03',t:'Gold Aviator',cat:'Metal',img:29488636,by:'Alireza Heidarpour',pr:'$450',rt:4.9,rv:2210,len:['Smoke','Amber','Mirror'],d:'Gold-plated titanium. Double bridge. 57mm.'},
+ {n:'ZENITH 01',t:'Gold Aviator',cat:'Metal',img:29488636,by:'Alireza Heidarpour',pr:'$450',rt:4.9,rv:2210,len:['Smoke','Amber','Mirror'],d:'Gold-plated titanium. Double bridge. 57mm.'},
  {n:'ORBIT 02',t:'Round',cat:'Metal',img:3999780,by:'Marina Assis',pr:'$410',rt:4.8,rv:932,len:['Smoke','Gradient','Amber'],d:'Slim round wire in brushed gold. 49mm.'},
- {n:'ECLIPSE 05',t:'Round Smoke',cat:'Bold',img:11516772,by:'Ruslan Sikunov',pr:'$380',rt:4.7,rv:645,len:['Smoke','Mirror'],d:'Black acetate rim, deep smoke mineral lens. 51mm.'},
+ {n:'ECLIPSE 03',t:'Round Smoke',cat:'Bold',img:11516772,by:'Ruslan Sikunov',pr:'$380',rt:4.7,rv:645,len:['Smoke','Mirror'],d:'Black acetate rim, deep smoke mineral lens. 51mm.'},
  {n:'VELVET 04',t:'Square',cat:'Bold',img:8570581,by:'Gonzalo Guzm\u00e1n Garc\u00eda',pr:'$340',rt:4.7,rv:518,len:['Gradient','Smoke','Clear'],d:'Chunky square acetate. Rose-tinted option. 54mm.'},
- {n:'HALO 06',t:'Wire Oval',cat:'Optical',img:3042732,by:'Pao Dayag',pr:'$310',rt:4.6,rv:377,len:['Clear','Smoke'],d:'Feather-light metal oval with blue-light lenses. 52mm.'},
- {n:'LUNA 07',t:'Round Optical',cat:'Optical',img:2097085,by:'Wallace Chuck',pr:'$290',rt:4.8,rv:1560,len:['Clear','Amber'],d:'Fine round wire, spring hinges. 48mm.'},
- {n:'ARCHIVE 08',t:'Frame Set',cat:'Bold',img:9011193,by:'Wallace Chuck',pr:'$360',rt:4.8,rv:803,len:['Smoke','Clear','Mirror'],d:'Our black acetate family, three shapes. 50-54mm.'},
- {n:'ROSE 09',t:'Gradient Round',cat:'Metal',img:10260111,by:'Rujwal Pradhan',pr:'$330',rt:4.6,rv:421,len:['Gradient','Mirror'],d:'Gold wire, pink-to-blue gradient lens. 47mm.'}
+ {n:'HALO 05',t:'Wire Oval',cat:'Optical',img:3042732,by:'Pao Dayag',pr:'$310',rt:4.6,rv:377,len:['Clear','Smoke'],d:'Feather-light metal oval with blue-light lenses. 52mm.'},
+ {n:'LUNA 06',t:'Round Optical',cat:'Optical',img:2097085,by:'Wallace Chuck',pr:'$290',rt:4.8,rv:1560,len:['Clear','Amber'],d:'Fine round wire, spring hinges. 48mm.'},
+ {n:'ARCHIVE 07',t:'Frame Set',cat:'Bold',img:9011193,by:'Wallace Chuck',pr:'$360',rt:4.8,rv:803,len:['Smoke','Clear','Mirror'],d:'Our black acetate family, three shapes. 50-54mm.'},
+ {n:'ROSE 08',t:'Gradient Round',cat:'Metal',img:10260111,by:'Rujwal Pradhan',pr:'$330',rt:4.6,rv:421,len:['Gradient','Mirror'],d:'Gold wire, pink-to-blue gradient lens. 47mm.'}
 ];
 var R=[['Layla M.','Cairo','The finish is unreal in person. Feels like a luxury house piece.'],['Omar K.','Dubai','Light, balanced and the lens is perfectly clear. Worth every dollar.'],['Sara A.','Alexandria','Got compliments the same day. Fits small faces well.']];
 function stars(r,v){var f=Math.round(r);return '<span class="st">'+'&#9733;'.repeat(f)+'<i>'+'&#9733;'.repeat(5-f)+'</i></span> <b>'+r.toFixed(1)+'</b> <u>('+v.toLocaleString()+')</u>'}
