@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMBRA | دار عطور مصرية</title>
+<meta name="description" content="أمبرا: عطور نيش مصرية بتتصنع بالقطرة. اكتشف خمس روائح، كل واحدة حكاية.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060a;--tx:#f3ece1;--mut:#9a9186;--gold:#d9b46c;--rose:#c26a7a;--line:rgba(243,236,225,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:'Tajawal',sans-serif;color:var(--tx);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.8}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;direction:ltr;unicode-bidi:isolate}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.cur{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--gold);z-index:99;pointer-events:none;mix-blend-mode:difference;transform:translate(-50%,-50%)}
+.cur.big{width:70px;height:70px;background:#fff}
+@media(hover:none){.cur{display:none}}
+#pre{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center}
+#pre b{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(46px,9vw,110px);letter-spacing:.4em;color:var(--gold);padding-left:.4em}
+header{position:fixed;top:0;right:0;left:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:26px 4vw;mix-blend-mode:difference}
+.lg{font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:.35em;direction:ltr}
+nav{display:flex;gap:34px;font-size:15px;font-weight:500}
+nav a{position:relative}nav a::after{content:"";position:absolute;bottom:-4px;right:0;width:0;height:1px;background:currentColor;transition:.4s}nav a:hover::after{width:100%}
+.mag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:14px 30px;border-radius:100px;font-weight:700;font-size:15px;transition:background .4s,color .4s,border-color .4s}
+.mag:hover{background:var(--gold);color:#07060a;border-color:var(--gold)}
+section{position:relative}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4vw}
+.hero small{color:var(--gold);letter-spacing:.3em;font-size:13px;font-weight:700;margin-bottom:22px}
+.hero h1{font-size:clamp(60px,13vw,210px);line-height:.98;font-weight:800;letter-spacing:-.03em}
+.hero h1 .ln{display:block;overflow:hidden;padding:.08em 0 .2em;margin:-.08em 0 -.2em}
+.hero h1 .ln span{display:block}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.hero .mag{align-self:flex-start}
+.hero p{max-width:46ch;color:var(--mut);font-size:19px;margin:34px 0 40px}
+.scrollhint{position:absolute;bottom:34px;left:4vw;display:flex;gap:12px;align-items:center;color:var(--mut);font-size:13px;letter-spacing:.2em}
+.scrollhint i{width:1px;height:54px;background:linear-gradient(var(--gold),transparent);animation:dr 2s ease-in-out infinite;transform-origin:top}
+@keyframes dr{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.mq{padding:34px 0;border-block:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.015)}
+.mq div{display:flex;width:max-content;gap:60px;animation:mq 30s linear infinite}
+.mq span{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,64px);font-style:italic;font-weight:300;color:rgba(243,236,225,.28);white-space:nowrap;direction:ltr}
+.mq span:nth-child(even){color:var(--gold);opacity:.8}
+@keyframes mq{to{transform:translateX(50%)}}
+.story{min-height:100vh;display:grid;place-items:center;padding:16vh 4vw}
+.story p{font-size:clamp(28px,4.6vw,66px);font-weight:700;line-height:1.5;max-width:20em;text-align:center}
+.story p .w{opacity:.14;display:inline-block;margin-inline:.12em}
+.hz{height:100vh;overflow:hidden;position:relative}
+.hz-t{position:absolute;top:13vh;right:4vw;z-index:3}
+.hz-t small{color:var(--gold);letter-spacing:.3em;font-size:12px;font-weight:700}
+.hz-t h2{font-size:clamp(34px,5vw,70px);line-height:1.1;font-weight:800}
+.track{display:flex;height:100%;align-items:center;gap:5vw;padding:0 8vw;width:max-content;direction:ltr}
+.item{direction:rtl;flex:none;width:min(64vw,720px);height:62vh;margin-top:12vh;border-radius:28px;position:relative;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:38px;background:radial-gradient(120% 90% at 70% 10%,var(--c1),var(--c2) 70%)}
+.item .no{position:absolute;top:20px;left:30px;font-family:'Cormorant Garamond',serif;font-size:clamp(90px,14vw,190px);font-weight:300;color:rgba(255,255,255,.16);line-height:1;direction:ltr}
+.bottle{position:absolute;top:50%;left:50%;width:120px;height:230px;transform:translate(-50%,-62%) rotate(var(--r,0deg));filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.bottle::before{content:"";position:absolute;inset:44px 0 0 0;border-radius:14px 14px 26px 26px;background:linear-gradient(100deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 30%,rgba(255,255,255,.2) 60%,rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(3px)}
+.bottle::after{content:"";position:absolute;top:0;left:38px;width:44px;height:52px;border-radius:6px;background:linear-gradient(90deg,#8a6a2c,#f0d58f,#8a6a2c)}
+.bottle i{position:absolute;inset:92px 12px 22px;border-radius:8px;background:linear-gradient(var(--c3),transparent);opacity:.9}
+.item h3{font-size:clamp(28px,3.6vw,48px);font-weight:800;line-height:1.1}
+.item p{color:rgba(255,255,255,.72);max-width:34ch;margin:8px 0 14px}
+.notes{display:flex;gap:8px;flex-wrap:wrap}.notes span{font-size:12.5px;border:1px solid rgba(255,255,255,.28);padding:3px 13px;border-radius:100px}
+.craft{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.craft div{background:var(--bg);padding:12vh 3vw;min-height:60vh}
+.craft b{font-family:'Cormorant Garamond',serif;font-size:clamp(70px,10vw,150px);font-weight:300;color:var(--gold);display:block;line-height:1;direction:ltr;text-align:right}
+.craft h4{font-size:26px;margin:18px 0 8px}.craft p{color:var(--mut);max-width:30ch}
+.cta{min-height:90vh;display:grid;place-items:center;text-align:center;padding:14vh 4vw}
+.cta h2{font-size:clamp(46px,9vw,140px);line-height:1;font-weight:800;margin-bottom:34px}
+.cta h2 em{font-style:normal;color:var(--gold)}
+.cta .mag{font-size:19px;padding:20px 46px;background:var(--gold);color:#07060a;border-color:var(--gold)}
+.cta .mag:hover{background:transparent;color:var(--gold)}
+footer{padding:36px 4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:800px){nav{display:none}.craft{grid-template-columns:1fr}.craft div{min-height:auto;padding:9vh 6vw}.item{width:80vw;height:58vh}.hz-t{top:11vh}.scrollhint{display:none}}
+@media(prefers-reduced-motion:reduce){.grain,.mq div{animation:none}}
+</style>
+</head>
+<body>
+<div id="pre"><b>AMBRA</b></div>
+<div class="cur" id="cur"></div>
+<div class="grain"></div>
+<canvas id="gl"></canvas>
+<header>
+ <a class="lg" href="#top">AMBRA</a>
+ <nav><a href="#col">المجموعة</a><a href="#craft">الصنعة</a><a href="#order">اطلب</a></nav>
+ <a class="mag" data-mag href="https://wa.me/201033205066?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B7%D9%88%D8%B1%20%D8%A3%D9%85%D8%A8%D8%B1%D8%A7" target="_blank" rel="noopener">واتساب</a>
+</header>
+<main id="top">
+<section class="hero">
+ <small>دار عطور مصرية · القاهرة</small>
+ <h1><span class="ln"><span>الرايحة</span></span><span class="ln"><span><em>اللي</em> تفتكرك</span></span></h1>
+ <p>عطور نيش بتتصنع بالقطرة من خامات مختارة، خمس روائح كل واحدة حكاية من حواري القاهرة القديمة.</p>
+ <a class="mag" data-mag href="#col">اكتشف المجموعة ←</a>
+ <div class="scrollhint"><i></i>SCROLL</div>
+</section>
+<div class="mq"><div>
+ <span>Oud</span><span>Amber</span><span>Jasmine</span><span>Musk</span><span>Rose</span><span>Sandalwood</span><span>Oud</span><span>Amber</span><span>Jasmine</span><span>Musk</span><span>Rose</span><span>Sandalwood</span>
+</div></div>
+<section class="story"><p id="sp">كل رايحة بتبدأ بذكرى. إحنا بنمسكها في إزازة، ونسيبها تعيش معاك ساعات وساعات.</p></section>
+<section class="hz" id="col">
+ <div class="hz-t"><small>THE COLLECTION</small><h2>خمس روائح<br>خمس حكايات</h2></div>
+ <div class="track" id="track">
+  <article class="item" style="--c1:#6b2a1a;--c2:#1a0905;--c3:#e08b3a;--r:-6deg"><span class="no">01</span><div class="bottle"><i></i></div><h3>عود الحسين</h3><p>عود دافي بلمسة بخور وعنبر، رايحة الليل في خان الخليلي.</p><div class="notes"><span>عود</span><span>عنبر</span><span>بخور</span></div></article>
+  <article class="item" style="--c1:#7a2e45;--c2:#1a0711;--c3:#f08aa8;--r:5deg"><span class="no">02</span><div class="bottle"><i></i></div><h3>ورد الفيوم</h3><p>ورد بلدي طازج مع مسك أبيض ناعم، رايحة الصبح بعد المطر.</p><div class="notes"><span>ورد</span><span>مسك</span><span>فانيليا</span></div></article>
+  <article class="item" style="--c1:#1f4a45;--c2:#04100f;--c3:#6fe0c8;--r:-4deg"><span class="no">03</span><div class="bottle"><i></i></div><h3>ياسمين النيل</h3><p>ياسمين بلدي مع لمسة حمضيات منعشة، مناسب للصيف.</p><div class="notes"><span>ياسمين</span><span>برغموت</span><span>شاي أخضر</span></div></article>
+  <article class="item" style="--c1:#5a4a1a;--c2:#120e03;--c3:#f0cf6a;--r:6deg"><span class="no">04</span><div class="bottle"><i></i></div><h3>عنبر الإسكندرية</h3><p>عنبر مالح دافي مع خشب الصندل، رايحة البحر وقت الغروب.</p><div class="notes"><span>عنبر</span><span>صندل</span><span>ملح</span></div></article>
+  <article class="item" style="--c1:#2c2f5c;--c2:#07071a;--c3:#8c9bff;--r:-5deg"><span class="no">05</span><div class="bottle"><i></i></div><h3>مسك الأقصر</h3><p>مسك أبيض نضيف مع بودرة وخشب خفيف، رايحة الهدوء.</p><div class="notes"><span>مسك</span><span>بودرة</span><span>أرز</span></div></article>
+ </div>
+</section>
+<section class="craft" id="craft">
+ <div><b data-n="30">0</b><h4>خامة مختارة</h4><p>كل عطر بنبنيه من حوالي 30 خامة طبيعية ومركزة.</p></div>
+ <div><b data-n="72">0</b><h4>ساعة تعتيق</h4><p>كل دفعة بتتساب 72 ساعة قبل التعبئة عشان الرايحة تستقر.</p></div>
+ <div><b data-n="8">0</b><h4>ساعات ثبات</h4><p>تركيز عالي بيثبت على الجلد لحد 8 ساعات.</p></div>
+</section>
+<section class="cta" id="order">
+ <div><h2>جرّب <em>رايحتك</em><br>النهارده</h2><a class="mag" data-mag href="https://wa.me/201033205066?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B7%D8%B1%20%D9%85%D9%86%20%D8%A3%D9%85%D8%A8%D8%B1%D8%A7" target="_blank" rel="noopener">اطلب على واتساب</a></div>
+</section>
+</main>
+<footer><span class="serif">AMBRA · Cairo</span><span>موقع تجريبي من تصميم محمد هاني · 0103 320 5066</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+/* ---- WebGL smoke shader (hand written) ---- */
+var cv=document.getElementById('gl'),gl=cv.getContext('webgl');
+var mx=.5,my=.5,sc=0;
+if(gl){
+ var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ var fs='precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;'+
+ 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
+ 'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}'+
+ 'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(3.1,1.7);a*=.5;}return v;}'+
+ 'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;'+
+ 'vec2 q=vec2(fbm(p*2.+t*.05),fbm(p*2.+vec2(5.2,1.3)-t*.04));'+
+ 'vec2 mo=(m-.5)*vec2(r.x/r.y,1.);float d=length(p-mo*vec2(1.,-1.));'+
+ 'float f=fbm(p*2.2+q*2.4+vec2(0.,s*.0006)+t*.03+.35/(d+.45));'+
+ 'vec3 gold=vec3(.85,.66,.35),rose=vec3(.76,.42,.48),bg=vec3(.028,.024,.04);'+
+ 'vec3 c=mix(bg,rose*.55,smoothstep(.35,.9,f));c=mix(c,gold*.85,smoothstep(.55,1.05,f*f*1.6+q.x*.25));'+
+ 'c*=.55+.45*smoothstep(1.1,.0,length(p));c=mix(bg,c,.62);gl_FragColor=vec4(c,1.);}';
+ function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
+ var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ var U={r:gl.getUniformLocation(pr,'r'),t:gl.getUniformLocation(pr,'t'),m:gl.getUniformLocation(pr,'m'),s:gl.getUniformLocation(pr,'s')};
+ function rs(){var d=Math.min(devicePixelRatio,1.5)*.6;cv.width=innerWidth*d;cv.height=innerHeight*d;gl.viewport(0,0,cv.width,cv.height);}
+ rs();addEventListener('resize',rs);
+ var sx=.5,sy=.5,t0=performance.now();
+ (function loop(){sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
+  gl.uniform2f(U.r,cv.width,cv.height);gl.uniform1f(U.t,(performance.now()-t0)/1000);gl.uniform2f(U.m,sx,sy);gl.uniform1f(U.s,sc);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(loop);})();
+}
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth;my=e.clientY/innerHeight;});
+/* ---- cursor ---- */
+var cur=document.getElementById('cur');
+addEventListener('pointermove',function(e){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+[].forEach.call(document.querySelectorAll('a,[data-mag]'),function(a){a.addEventListener('mouseenter',function(){cur.classList.add('big');});a.addEventListener('mouseleave',function(){cur.classList.remove('big');});});
+/* ---- word split for story ---- */
+var sp=document.getElementById('sp');
+sp.innerHTML=sp.textContent.trim().split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>';}).join(' ');
+/* ---- counters ---- */
+[].forEach.call(document.querySelectorAll('[data-n]'),function(e){e.textContent=e.getAttribute('data-n');});
+var pre=document.getElementById('pre');
+if(typeof gsap==='undefined'||typeof ScrollTrigger==='undefined'){pre.style.display='none';[].forEach.call(document.querySelectorAll('.w'),function(w){w.style.opacity=1;});return;}
+gsap.registerPlugin(ScrollTrigger);
+var lenis=null;
+if(typeof Lenis!=='undefined'){lenis=new Lenis({lerp:.085,smoothWheel:true});lenis.on('scroll',function(){ScrollTrigger.update();sc=lenis.scroll;});gsap.ticker.add(function(t){lenis.raf(t*1000);});gsap.ticker.lagSmoothing(0);}
+else addEventListener('scroll',function(){sc=scrollY;});
+/* ---- intro ---- */
+var tl=gsap.timeline();
+tl.from('#pre b',{opacity:0,letterSpacing:'.9em',duration:1.1,ease:'power3.out'})
+  .to('#pre',{yPercent:-100,duration:.9,ease:'power4.inOut'},'+=.15')
+  .from('.hero small',{opacity:0,y:20,duration:.7},'-=.3')
+  .from('.hero h1 .ln span',{yPercent:110,duration:1.1,stagger:.12,ease:'power4.out'},'-=.6')
+  .from('.hero p,.hero .mag',{opacity:0,y:24,duration:.8,stagger:.12},'-=.6')
+  .from('header',{opacity:0,y:-20,duration:.7},'-=.6');
+/* ---- story words ---- */
+gsap.to('.w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.story',start:'top 70%',end:'bottom 70%',scrub:true}});
+/* ---- horizontal collection ---- */
+var tr=document.getElementById('track');
+ScrollTrigger.matchMedia?0:0;
+var dist=function(){return tr.scrollWidth-innerWidth;};
+gsap.to(tr,{x:function(){return -dist();},ease:'none',scrollTrigger:{trigger:'.hz',start:'top top',end:function(){return '+='+dist();},pin:true,scrub:.6,invalidateOnRefresh:true}});
+gsap.utils.toArray('.bottle').forEach(function(b){gsap.to(b,{y:-26,rotate:'+=6',duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});});
+/* ---- craft reveal + counters ---- */
+gsap.from('.craft div',{opacity:0,y:60,stagger:.15,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.craft',start:'top 80%'}});
+[].forEach.call(document.querySelectorAll('[data-n]'),function(e){var v={n:0},end=+e.getAttribute('data-n');gsap.to(v,{n:end,duration:1.8,ease:'power2.out',scrollTrigger:{trigger:e,start:'top 85%',once:true},onUpdate:function(){e.textContent=Math.round(v.n);},onComplete:function(){e.textContent=end;}});});
+gsap.from('.cta h2',{opacity:0,y:80,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'.cta',start:'top 70%'}});
+/* ---- magnetic buttons ---- */
+[].forEach.call(document.querySelectorAll('[data-mag]'),function(b){
+ b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.4,duration:.4});});
+ b.addEventListener('mouseleave',function(){gsap.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'});});});
+/* ---- anchor links ---- */
+[].forEach.call(document.querySelectorAll('a[href^="#"]'),function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t):t.scrollIntoView({behavior:'smooth'});});});
+})();
+</script>
+</body>
+</html>
