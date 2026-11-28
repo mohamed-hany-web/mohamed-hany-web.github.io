@@ -52,7 +52,7 @@ section{position:relative}
 .hz-t{position:absolute;top:13vh;right:4vw;z-index:3}
 .hz-t small{color:var(--gold);letter-spacing:.3em;font-size:12px;font-weight:700}
 .hz-t h2{font-size:clamp(34px,5vw,70px);line-height:1.1;font-weight:800}
-.track{display:flex;height:100%;align-items:center;gap:5vw;padding:0 8vw;width:max-content;direction:ltr}
+.track{display:flex;height:100%;align-items:center;gap:5vw;padding:0 8vw;width:max-content;direction:rtl}
 .item{direction:rtl;flex:none;width:min(64vw,720px);height:62vh;margin-top:12vh;border-radius:28px;position:relative;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:38px;background:radial-gradient(120% 90% at 70% 10%,var(--c1),var(--c2) 70%)}
 .item .no{position:absolute;top:20px;left:30px;font-family:'Cormorant Garamond',serif;font-size:clamp(90px,14vw,190px);font-weight:300;color:rgba(255,255,255,.16);line-height:1;direction:ltr}
 .bottle{position:absolute;top:50%;left:50%;width:120px;height:230px;transform:translate(-50%,-62%) rotate(var(--r,0deg));filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
@@ -181,7 +181,7 @@ gsap.to('.w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.story',s
 var tr=document.getElementById('track');
 ScrollTrigger.matchMedia?0:0;
 var dist=function(){return tr.scrollWidth-innerWidth;};
-gsap.to(tr,{x:function(){return -dist();},ease:'none',scrollTrigger:{trigger:'.hz',start:'top top',end:function(){return '+='+dist();},pin:true,scrub:.6,invalidateOnRefresh:true}});
+gsap.to(tr,{x:function(){return dist();},ease:'none',scrollTrigger:{trigger:'.hz',start:'top top',end:function(){return '+='+dist();},pin:true,scrub:.6,invalidateOnRefresh:true}});
 gsap.utils.toArray('.bottle').forEach(function(b){gsap.to(b,{y:-26,rotate:'+=6',duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});});
 /* ---- craft reveal + counters ---- */
 gsap.from('.craft div',{opacity:0,y:60,stagger:.15,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.craft',start:'top 80%'}});
@@ -197,4 +197,4 @@ var rf=function(){ScrollTrigger.refresh();};addEventListener('load',function(){s
 })();
 </script>
 </body>
- </html>
+</html>
