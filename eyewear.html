@@ -235,7 +235,7 @@ try{
 /* ---------- cards ---------- */
 var grid=$('#grid');
 function stars(r){var f=Math.round(r);return '<span class="st">'+'&#9733;'.repeat(f)+'<i>'+'&#9733;'.repeat(5-f)+'</i></span> <b>'+r.toFixed(1)+'</b> <u>('+'RV'+')</u>'}
-function renderCards(cat){
+function renderCards(cat,anim){
  grid.innerHTML='';
  MODELS.forEach(function(m,i){
   if(cat!=='All'&&m.cat!==cat)return;
@@ -247,9 +247,9 @@ function renderCards(cat){
   d.addEventListener('mouseleave',function(){gsap.to(d.querySelector('img'),{rotationY:0,rotationX:0,duration:.8})});
   d.addEventListener('click',function(){openViewer(i)});
  });
- gsap.from('.card',{y:60,opacity:0,duration:.8,stagger:.07,ease:'expo.out'});
+ if(anim)gsap.fromTo('.card',{y:60,opacity:0},{y:0,opacity:1,duration:.8,stagger:.07,ease:'expo.out'});
  if(window.ScrollTrigger)ScrollTrigger.refresh()}
-['All','Classic','Metal','Bold','Sport'].forEach(function(c,k){var b=document.createElement('button');b.textContent=c;if(!k)b.className='on';b.onclick=function(){[].forEach.call($('#chips').children,function(x){x.className=''});b.className='on';renderCards(c)};$('#chips').appendChild(b)});
+['All','Classic','Metal','Bold','Sport'].forEach(function(c,k){var b=document.createElement('button');b.textContent=c;if(!k)b.className='on';b.onclick=function(){[].forEach.call($('#chips').children,function(x){x.className=''});b.className='on';renderCards(c,true)};$('#chips').appendChild(b)});
 renderCards('All');
 
 /* ---------- hero 3D ---------- */
@@ -327,7 +327,7 @@ var mtxt='We do not make glasses. We make <em>silhouettes</em> that arrive befor
 var mh='';mtxt.split(' ').forEach(function(w){mh+='<span class="w"><span>'+w+'</span></span> '});
 $('#man').innerHTML=mh;
 gsap.from('#man .w span',{yPercent:110,rotate:6,opacity:0,duration:1.2,stagger:.04,ease:'expo.out',scrollTrigger:{trigger:'#man',start:'top 70%'}});
-gsap.from('.card',{y:120,opacity:0,duration:1.2,stagger:.15,ease:'expo.out',scrollTrigger:{trigger:'#grid',start:'top 80%'}});
+gsap.from('.card',{y:120,opacity:0,immediateRender:false,duration:1.2,stagger:.15,ease:'expo.out',scrollTrigger:{trigger:'#grid',start:'top 80%'}});
 gsap.from('.coll h2',{y:80,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.coll h2',start:'top 85%'}});
 document.querySelectorAll('.stats b').forEach(function(b){var o={v:0};gsap.to(o,{v:+b.dataset.n,duration:2.2,ease:'power3.out',scrollTrigger:{trigger:b,start:'top 85%'},onUpdate:function(){b.textContent=Math.round(o.v)}})});
 gsap.from('.stats div',{y:60,opacity:0,duration:1,stagger:.15,scrollTrigger:{trigger:'.stats',start:'top 80%'}});
