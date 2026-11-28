@@ -49,8 +49,8 @@ section{position:relative;z-index:3;background:#050505}
 .card .meta{position:absolute;left:26px;right:26px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end}
 .card .meta h3{font:500 34px 'Cormorant Garamond',serif;letter-spacing:.08em}
 .card .meta p{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#a9a39a;margin-top:6px}
-.card .meta span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid #c9a24b;color:#c9a24b;padding:10px 18px;border-radius:30px;transition:.3s}
-.card:hover .meta span{background:#c9a24b;color:#000}
+.card .meta>span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid #c9a24b;color:#c9a24b;padding:10px 18px;border-radius:30px;transition:.3s}
+.card:hover .meta>span{background:#c9a24b;color:#000}
 .card:before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(201,162,75,.14),transparent 60%);opacity:0;transition:.3s;z-index:2;pointer-events:none}
 .card:hover:before{opacity:1}
 .craft{padding:14vh 0;overflow:hidden;border-top:1px solid rgba(239,233,223,.08);border-bottom:1px solid rgba(239,233,223,.08)}
@@ -226,7 +226,7 @@ try{
  var ts=new THREE.WebGLRenderer({canvas:tc,antialias:true,alpha:true,preserveDrawingBuffer:true});
  ts.toneMapping=THREE.ACESFilmicToneMapping;ts.toneMappingExposure=.95;ts.outputEncoding=THREE.sRGBEncoding;ts.setSize(900,560,false);
  var tsc=new THREE.Scene();tsc.environment=envTex(ts);
- var tcam=new THREE.PerspectiveCamera(28,900/560,.1,50);tcam.position.set(0,0,8.2);
+ var tcam=new THREE.PerspectiveCamera(28,900/560,.1,50);tcam.position.set(0,0,6.3);
  var a1=new THREE.PointLight(0xc9a24b,1.1,20);a1.position.set(-3,2,3);tsc.add(a1);var a2=new THREE.PointLight(0x7fa8ff,1.6,20);a2.position.set(3,-1,2);tsc.add(a2);var a3=new THREE.DirectionalLight(0xffffff,.9);a3.position.set(0,3,4);tsc.add(a3);
  MODELS.forEach(function(m,i){var g=buildGlasses(m,[0x050506,0xc9a24b,0x6b6f75,0x4a230d,0x050506,0xc9a24b,0x050506,0x4a230d][i],LENSES[[2,3,5,0,4,5,1,2][i]]);g.rotation.set(.12,-.55,0);tsc.add(g);ts.render(tsc,tcam);thumbs[m.id]=tc.toDataURL('image/png');tsc.remove(g)});
  ts.dispose();ts.forceContextLoss&&ts.forceContextLoss();
