@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NOIR OPTIQUE - See in black</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -10,8 +9,7 @@ html{background:#050505}
 body{color:#efe9df;font-family:Manrope,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 a{color:inherit;text-decoration:none}
-.serif{font-family:'Cormorant Garamond',serif}
-.gold{color:#c9a24b}
+em{color:#c9a24b}
 #pre{position:fixed;inset:0;background:#050505;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px}
 #pre b{font:300 14px Manrope;letter-spacing:.6em;color:#c9a24b}
 #pre i{font:300 72px 'Cormorant Garamond',serif;font-style:normal}
@@ -19,42 +17,52 @@ nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:
 nav .logo{font:500 20px 'Cormorant Garamond',serif;letter-spacing:.5em}
 nav ul{display:flex;gap:38px;list-style:none;font-size:11px;letter-spacing:.25em;text-transform:uppercase}
 nav .wa{font-size:11px;letter-spacing:.25em;text-transform:uppercase;border:1px solid #efe9df;padding:12px 22px;border-radius:40px}
-#heroCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.heroWrap{height:320vh;position:relative}
-.hero{position:sticky;top:0;height:100vh;overflow:hidden;z-index:2}
-.hero .big{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font:300 min(24vw,360px)/0.9 'Cormorant Garamond',serif;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(239,233,223,.22);white-space:nowrap}
-.hero .sub{position:absolute;bottom:9vh;left:5vw;font-size:12px;letter-spacing:.3em;text-transform:uppercase;max-width:300px;line-height:2;color:#a9a39a}
-.hero .scroll{position:absolute;bottom:9vh;right:5vw;font-size:11px;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
-.hero .scroll:after{content:"";width:60px;height:1px;background:#c9a24b;animation:ln 2s infinite}
-@keyframes ln{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
-.hero .t2{position:absolute;left:5vw;top:50%;transform:translateY(-50%);font:300 min(7vw,110px)/1 'Cormorant Garamond',serif;opacity:0;max-width:40vw}
-.hero .t2 em{color:#c9a24b}
-.hero .t3{position:absolute;right:5vw;top:50%;transform:translateY(-50%);text-align:right;opacity:0;font-size:12px;letter-spacing:.2em;line-height:2.2;text-transform:uppercase;color:#a9a39a;max-width:260px}
-section{position:relative;z-index:3;background:#050505}
-.manifesto{padding:30vh 8vw 22vh;font:300 min(5.4vw,84px)/1.1 'Cormorant Garamond',serif;max-width:1500px}
+.hero{position:relative;height:100vh;overflow:hidden}
+.hero .bg{position:absolute;inset:-8%;background:url('https://images.pexels.com/photos/3999780/pexels-photo-3999780.jpeg?auto=compress&cs=tinysrgb&w=1800') center 40%/cover;filter:brightness(.55) contrast(1.1) saturate(.6);will-change:transform}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 70% 45%,transparent 0%,#050505 95%),linear-gradient(0deg,#050505 0%,transparent 40%)}
+.hero h1{position:absolute;left:5vw;bottom:14vh;z-index:3;font:300 min(13vw,210px)/.88 'Cormorant Garamond',serif}
+.hero h1 span{display:block;overflow:hidden}.hero h1 span i{display:block;font-style:normal}
+.hero h1 em{font-style:italic}
+.hero .sub{position:absolute;right:5vw;bottom:14vh;z-index:3;max-width:300px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;line-height:2.1;color:#c4bdb0}
+.hero .scroll{position:absolute;left:50%;bottom:4vh;z-index:3;font-size:10px;letter-spacing:.35em;text-transform:uppercase;transform:translateX(-50%);color:#8d877d}
+section{position:relative;background:#050505}
+.manifesto{padding:26vh 8vw 18vh;font:300 min(5.2vw,82px)/1.1 'Cormorant Garamond',serif;max-width:1500px}
 .manifesto .w{display:inline-block;overflow:hidden;vertical-align:top}.manifesto .w span{display:inline-block}
-.manifesto em{color:#c9a24b}
 .coll{padding:8vh 5vw 16vh}
-.coll h2{font:300 min(8vw,120px)/1 'Cormorant Garamond',serif;margin-bottom:8vh;display:flex;justify-content:space-between;align-items:flex-end}
-.coll h2 small{font:400 11px Manrope;letter-spacing:.3em;text-transform:uppercase;color:#a9a39a;max-width:200px;text-align:right;line-height:2}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2vw}
-.chips{display:flex;gap:12px;margin-bottom:5vh;flex-wrap:wrap}.chips button{background:none;border:1px solid rgba(239,233,223,.25);color:#efe9df;padding:12px 26px;border-radius:40px;font:400 11px Manrope;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:.3s}.chips button.on,.chips button:hover{background:#c9a24b;border-color:#c9a24b;color:#050505}
-.badge{position:absolute;top:30px;right:26px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#a9a39a;z-index:3}
-.rt{margin-top:10px;font-size:12px;color:#efe9df}.rt .st{color:#c9a24b;letter-spacing:2px}.rt .st i{font-style:normal;color:#3a352c}.rt u{text-decoration:none;color:#a9a39a}
-.rev{position:absolute;left:5vw;top:18vh;max-width:300px;pointer-events:none}.rev .q{font:italic 300 19px/1.4 'Cormorant Garamond',serif;color:#efe9df}.rev small{display:block;margin-top:10px;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#a9a39a}.rev .st{color:#c9a24b;letter-spacing:3px;font-size:13px;display:block;margin-bottom:10px}
-.card{position:relative;height:min(62vh,560px);border:1px solid rgba(239,233,223,.1);border-radius:6px;overflow:hidden;cursor:pointer;background:radial-gradient(120% 90% at 50% 0%,#17140f 0%,#080808 70%);perspective:900px}
-.card img{position:absolute;left:5%;top:6%;width:90%;height:70%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.8));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.card:hover img{transform:scale(1.07) rotate(-3deg)}
-.card .no{position:absolute;top:22px;left:26px;font:300 54px 'Cormorant Garamond',serif;color:rgba(239,233,223,.25)}
-.card .meta{position:absolute;left:26px;right:26px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end}
-.card .meta h3{font:500 34px 'Cormorant Garamond',serif;letter-spacing:.08em}
-.card .meta p{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#a9a39a;margin-top:6px}
-.card .meta>span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid #c9a24b;color:#c9a24b;padding:10px 18px;border-radius:30px;transition:.3s}
-.card:hover .meta>span{background:#c9a24b;color:#000}
-.card:before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(201,162,75,.14),transparent 60%);opacity:0;transition:.3s;z-index:2;pointer-events:none}
-.card:hover:before{opacity:1}
-.craft{padding:14vh 0;overflow:hidden;border-top:1px solid rgba(239,233,223,.08);border-bottom:1px solid rgba(239,233,223,.08)}
-.marq{display:flex;white-space:nowrap;width:max-content;animation:mq 30s linear infinite;font:300 min(11vw,170px)/1 'Cormorant Garamond',serif}
+.coll h2{font:300 min(8vw,120px)/1 'Cormorant Garamond',serif;margin-bottom:6vh;display:flex;justify-content:space-between;align-items:flex-end}
+.coll h2 small{font:400 11px Manrope;letter-spacing:.3em;text-transform:uppercase;color:#a9a39a;max-width:240px;text-align:right;line-height:2}
+.chips{display:flex;gap:12px;margin-bottom:5vh;flex-wrap:wrap;align-items:center}.chips label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#7c766c;margin-right:6px}
+.chips button{background:none;border:1px solid rgba(239,233,223,.25);color:#efe9df;padding:11px 24px;border-radius:40px;font:400 11px Manrope;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.chips button.on,.chips button:hover{background:#c9a24b;border-color:#c9a24b;color:#050505}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw}
+.card{position:relative;cursor:pointer;opacity:1}
+.card .im{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#101010}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(.85);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.card:hover .im img{transform:scale(1.08);filter:brightness(1) saturate(1)}
+.card .im:after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(201,162,75,.2),transparent 60%);opacity:0;transition:.4s}
+.card:hover .im:after{opacity:1}
+.card .no{position:absolute;top:14px;left:16px;z-index:2;font:300 30px 'Cormorant Garamond',serif;color:rgba(239,233,223,.7)}
+.card .tag{position:absolute;top:20px;right:16px;z-index:2;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#efe9df;border:1px solid rgba(239,233,223,.4);padding:5px 10px;border-radius:20px;backdrop-filter:blur(6px)}
+.card .meta{padding:16px 2px 0;display:flex;justify-content:space-between;align-items:flex-start}
+.card h3{font:500 24px 'Cormorant Garamond',serif;letter-spacing:.06em}
+.card p{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#a9a39a;margin-top:5px}
+.card .pr{font:300 22px 'Cormorant Garamond',serif;color:#c9a24b}
+.rt{margin-top:8px;font-size:11px}.rt .st{color:#c9a24b;letter-spacing:2px}.rt .st i{font-style:normal;color:#3a352c}.rt u{text-decoration:none;color:#8d877d}
+.editorial{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;border-top:1px solid rgba(239,233,223,.08)}
+.editorial .ph{position:relative;overflow:hidden}.editorial .ph img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;filter:brightness(.75)}
+.editorial .tx{padding:14vh 6vw;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.editorial h2{font:300 min(6vw,96px)/1 'Cormorant Garamond',serif}
+.editorial p{font-size:13px;line-height:2.1;color:#a9a39a;max-width:460px;letter-spacing:.04em}
+.lens{padding:12vh 5vw}
+.lens h2{font:300 min(6vw,90px)/1 'Cormorant Garamond',serif;margin-bottom:6vh}
+.lg{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4vw}
+.lg div{border-top:1px solid #c9a24b;padding-top:20px}
+.lg i{display:block;width:54px;height:54px;border-radius:50%;margin-bottom:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 10px 30px rgba(0,0,0,.6);transition:transform .5s}
+.lg div:hover i{transform:scale(1.15) rotate(20deg)}
+.lg b{font:500 24px 'Cormorant Garamond',serif;display:block;margin-bottom:8px}
+.lg p{font-size:11px;line-height:2;letter-spacing:.12em;color:#8d877d}
+.craft{padding:12vh 0;overflow:hidden;border-top:1px solid rgba(239,233,223,.08);border-bottom:1px solid rgba(239,233,223,.08)}
+.marq{display:flex;white-space:nowrap;width:max-content;animation:mq 30s linear infinite;font:300 min(10vw,160px)/1 'Cormorant Garamond',serif}
 .marq span{padding-right:4vw;color:transparent;-webkit-text-stroke:1px rgba(239,233,223,.5)}
 .marq span:nth-child(even){color:#c9a24b;-webkit-text-stroke:0;font-style:italic}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -62,55 +70,69 @@ section{position:relative;z-index:3;background:#050505}
 .stats div{border-top:1px solid #c9a24b;padding-top:24px}
 .stats b{display:block;font:300 min(8vw,120px)/1 'Cormorant Garamond',serif}
 .stats p{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#a9a39a;margin-top:14px;line-height:2}
-.cta{padding:22vh 8vw;text-align:center}
+.cta{padding:20vh 8vw;text-align:center}
 .cta h2{font:300 min(9vw,140px)/1 'Cormorant Garamond',serif;margin-bottom:6vh}
-.cta h2 em{color:#c9a24b}
 .btn{display:inline-block;padding:22px 46px;border-radius:60px;background:#c9a24b;color:#050505;font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:800;will-change:transform}
-footer{padding:40px 5vw;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#6d675e;position:relative;z-index:3;background:#050505}
-/* viewer */
-#viewer{position:fixed;inset:0;z-index:60;background:radial-gradient(90% 70% at 50% 40%,#1a1610 0%,#050505 70%);visibility:hidden;opacity:0}
-#vcanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
-#vcanvas:active{cursor:grabbing}
-#viewer .info{position:absolute;left:5vw;bottom:8vh;max-width:640px;pointer-events:none}
-#viewer .info small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#c9a24b}
-#viewer .info h2{font:300 min(7vw,96px)/1 'Cormorant Garamond',serif;margin:10px 0 8px}
-#viewer .info p{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a9a39a;line-height:2}
-#viewer .opts{position:absolute;right:5vw;bottom:8vh;text-align:right}
-#viewer .opts h4{font:400 10px Manrope;letter-spacing:.3em;text-transform:uppercase;color:#a9a39a;margin:0 0 12px}
-.sw{display:flex;gap:12px;justify-content:flex-end;margin-bottom:26px}
-.sw button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(239,233,223,.3);cursor:pointer;position:relative;transition:.3s}
-.sw button.on{box-shadow:0 0 0 3px #050505,0 0 0 4px #c9a24b;transform:scale(1.1)}
-#viewer .buy{display:inline-block;margin-top:6px;padding:18px 34px;border-radius:50px;background:#c9a24b;color:#050505;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:800}
-#vclose{position:absolute;top:28px;right:5vw;z-index:5;width:54px;height:54px;border-radius:50%;border:1px solid rgba(239,233,223,.4);background:none;color:#efe9df;font-size:22px;cursor:pointer}
-#viewer .hint{position:absolute;top:36px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#a9a39a}
-#cur{display:flex;align-items:center;justify-content:center;font:800 9px Manrope;letter-spacing:.15em;color:#000;transition:width .3s,height .3s;position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#c9a24b;z-index:200;pointer-events:none;mix-blend-mode:difference;transform:translate(-50%,-50%)}
-.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:gr 1s steps(4) infinite}
+footer{padding:40px 5vw;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6d675e;line-height:2.2;border-top:1px solid rgba(239,233,223,.08)}
+footer a{color:#a9a39a;border-bottom:1px solid #4a443a}
+/* quick view */
+#qv{position:fixed;inset:0;z-index:60;background:rgba(5,5,5,.96);visibility:hidden;opacity:0;display:grid;grid-template-columns:1.15fr 1fr}
+#qv .pic{position:relative;overflow:hidden;cursor:crosshair;background:#0b0b0b}
+#qv .pic img{width:100%;height:100%;object-fit:cover}
+#loupe{position:absolute;width:170px;height:170px;border-radius:50%;border:1px solid #c9a24b;box-shadow:0 10px 40px rgba(0,0,0,.7);pointer-events:none;background-repeat:no-repeat;opacity:0;transform:translate(-50%,-50%);transition:opacity .25s}
+#qv .pic:hover #loupe{opacity:1}
+#qv .hint{position:absolute;left:24px;bottom:22px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#cfc8ba;text-shadow:0 1px 8px #000}
+#qv .info{padding:12vh 5vw 6vh;overflow:auto;display:flex;flex-direction:column;gap:20px}
+#qv small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#c9a24b}
+#qv h2{font:300 min(7vw,96px)/1 'Cormorant Garamond',serif}
+#qv .pr{font:300 30px 'Cormorant Garamond',serif}
+#qv h4{font:400 10px Manrope;letter-spacing:.3em;text-transform:uppercase;color:#8d877d;margin-bottom:10px}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw span{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;border:1px solid rgba(239,233,223,.2);padding:7px 14px 7px 8px;border-radius:30px}
+.sw span i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.rv{border-top:1px solid rgba(239,233,223,.1);padding-top:14px;font:italic 300 19px/1.4 'Cormorant Garamond',serif}
+.rv small{display:block;margin-top:8px;font:400 10px Manrope;letter-spacing:.25em;color:#8d877d;font-style:normal}
+#qv .buy{align-self:flex-start;padding:18px 34px;border-radius:50px;background:#c9a24b;color:#050505;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:800}
+#qx{position:absolute;top:26px;right:5vw;z-index:5;width:54px;height:54px;border-radius:50%;border:1px solid rgba(239,233,223,.4);background:rgba(5,5,5,.5);color:#efe9df;font-size:22px;cursor:pointer}
+#cur{display:flex;align-items:center;justify-content:center;font:800 9px Manrope;letter-spacing:.12em;color:#000;transition:width .3s,height .3s;position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#c9a24b;z-index:200;pointer-events:none;mix-blend-mode:difference;transform:translate(-50%,-50%)}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:gr 1s steps(4) infinite}
 @keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
-@media(max-width:800px){.hero .scroll{display:none}.hero .big{font-size:30vw}.rev{display:none}nav ul{display:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero .t2,.hero .t3{display:none}#viewer .opts{left:5vw;right:auto;text-align:left;bottom:3vh}.sw{justify-content:flex-start}#viewer .info{bottom:30vh}.coll h2 small{display:none}#cur{display:none}}
+@media(max-width:900px){nav ul{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:3vw}.editorial{grid-template-columns:1fr}.editorial .ph{height:60vh}.lg{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr}#qv{grid-template-columns:1fr;overflow:auto}#qv .pic{height:50vh}#cur{display:none}.hero .sub{display:none}.coll h2 small{display:none}.card h3{font-size:19px}}
 </style></head>
 <body>
 <div id="pre"><b>NOIR OPTIQUE</b><i id="pn">0</i></div>
-<div id="cur"></div><div id="bar" style="position:fixed;left:0;top:0;height:2px;width:100%;background:#c9a24b;transform:scaleX(0);transform-origin:left;z-index:150"></div><div class="grain"></div>
-<nav><div class="logo">NOIR</div><ul><li><a href="#coll">Collection</a></li><li><a href="#craft">Craft</a></li><li><a href="#cta">Contact</a></li></ul><a class="wa" href="https://wa.me/201033205066" target="_blank">WhatsApp</a></nav>
-<canvas id="heroCanvas"></canvas>
+<div id="cur"></div><div class="grain"></div>
+<div id="bar" style="position:fixed;left:0;top:0;height:2px;width:100%;background:#c9a24b;transform:scaleX(0);transform-origin:left;z-index:150"></div>
+<nav><div class="logo">NOIR</div><ul><li><a href="#coll">Collection</a></li><li><a href="#lens">Lenses</a></li><li><a href="#cta">Contact</a></li></ul><a class="wa" href="https://wa.me/201033205066" target="_blank">WhatsApp</a></nav>
 
-<div class="heroWrap" id="hw"><div class="hero">
- <div class="big" id="big">NOIR</div>
- <div class="sub">Handcrafted eyewear.<br>Born in darkness since 2026.</div>
- <div class="scroll">Scroll</div>
- <div class="t2" id="t2">Forged <em>in the dark.</em><br>Worn in the light.</div>
- <div class="t3" id="t3">Italian acetate<br>Titanium hinges<br>Mineral lenses<br>UV 400</div>
-</div></div>
+<div class="hero"><div class="bg" id="hbg"></div>
+ <h1><span><i>See in</i></span><span><i><em>black.</em></i></span></h1>
+ <div class="sub">Handcrafted eyewear.<br>Eight frames. Five lens families.<br>Made for the night.</div>
+ <div class="scroll">Scroll</div></div>
 
 <section class="manifesto" id="man"></section>
 
 <section class="coll" id="coll">
- <h2><span>The <em class="gold">Collection</em> <small style="display:inline;text-align:left"></small></span><small>8 frames &middot; 6 lens tints<br>Tap a frame to see it in 3D</small></h2>
+ <h2><span>The <em>Collection</em></span><small>8 frames &middot; tap one to look closer</small></h2>
  <div class="chips" id="chips"></div>
  <div class="grid" id="grid"></div>
 </section>
 
-<section class="craft" id="craft"><div class="marq"><span>Acetate</span><span>Titanium</span><span>Mineral glass</span><span>Hand polished</span><span>Acetate</span><span>Titanium</span><span>Mineral glass</span><span>Hand polished</span></div></section>
+<section class="editorial">
+ <div class="ph"><img id="edimg" alt="Man wearing black sunglasses" src="https://images.pexels.com/photos/34460849/pexels-photo-34460849.jpeg?auto=compress&cs=tinysrgb&w=1400"></div>
+ <div class="tx"><h2>Made to be <em>noticed</em> by no one but you.</h2><p>Italian acetate, titanium hinges and mineral glass, finished by hand for 48 hours. Quiet on the outside, sharp where it counts.</p><a class="btn" style="align-self:flex-start" href="#coll">Shop the frames</a></div>
+</section>
+
+<section class="lens" id="lens"><h2>Five lenses. <em>One horizon.</em></h2>
+ <div class="lg">
+  <div><i style="background:radial-gradient(circle at 30% 30%,#444,#0a0a0a)"></i><b>Smoke</b><p>Neutral grey. True colour, zero glare. The everyday one.</p></div>
+  <div><i style="background:radial-gradient(circle at 30% 30%,#c98a3b,#4a2a08)"></i><b>Amber</b><p>Warms the light and lifts contrast at dusk.</p></div>
+  <div><i style="background:linear-gradient(180deg,#1b1b1f,#c07c9a)"></i><b>Gradient</b><p>Dark on top, light below. Road and dashboard friendly.</p></div>
+  <div><i style="background:radial-gradient(circle at 30% 30%,#e8e2d2,#6b6658)"></i><b>Mirror</b><p>Silver finish that bounces back the harshest sun.</p></div>
+  <div><i style="background:radial-gradient(circle at 30% 30%,#cfe0ea,#7f98a6)"></i><b>Clear</b><p>Blue-light filter for screens. Same frame, no tint.</p></div>
+ </div></section>
+
+<section class="craft"><div class="marq"><span>Acetate</span><span>Titanium</span><span>Mineral glass</span><span>Hand polished</span><span>Acetate</span><span>Titanium</span><span>Mineral glass</span><span>Hand polished</span></div></section>
 
 <section class="stats">
  <div><b data-n="48">0</b><p>Hours of hand finishing<br>on every frame</p></div>
@@ -118,233 +140,106 @@ footer{padding:40px 5vw;display:flex;justify-content:space-between;font-size:11p
  <div><b data-n="100">0</b><p>Percent UV protection<br>in every lens</p></div>
 </section>
 
-<section class="cta" id="cta">
- <h2>Step into <em>the dark.</em></h2>
- <a class="btn" id="ctab" href="https://wa.me/201033205066" target="_blank">Order on WhatsApp</a>
-</section>
-<footer><span>NOIR OPTIQUE</span><span>Sample concept design</span></footer>
+<section class="cta" id="cta"><h2>Step into <em>the dark.</em></h2><a class="btn" id="ctab" href="https://wa.me/201033205066" target="_blank">Order on WhatsApp</a></section>
+<footer>NOIR OPTIQUE &middot; Sample concept design. Ratings, reviews and prices are placeholders.<br>
+Photos from <a href="https://www.pexels.com" target="_blank">Pexels</a> under the <a href="https://www.pexels.com/license/" target="_blank">Pexels License</a> (free to use, no attribution required, credited anyway): Marina Assis, Alireza Heidarpour, Ruslan Sikunov, Gonzalo Guzm&aacute;n Garc&iacute;a, Pao Dayag, Wallace Chuck, Rujwal Pradhan, Jonas Horsch, Donald Tong.</footer>
 
-<div id="viewer">
- <canvas id="vcanvas"></canvas>
- <button id="vclose">&times;</button>
- <div class="hint">Drag to rotate &middot; Arrows to switch &middot; Double tap to reset</div>
- <div class="rev" id="vrev"></div>
- <div class="info"><small id="vtype"></small><h2 id="vname"></h2><p id="vprice"></p></div>
- <div class="opts"><h4>Frame</h4><div class="sw" id="swf"></div><h4>Lens</h4><div class="sw" id="swl"></div><a class="buy" id="vbuy" target="_blank" href="#">Order on WhatsApp</a></div>
+<div id="qv">
+ <button id="qx">&times;</button>
+ <div class="pic" id="qpic"><img id="qimg" alt=""><div id="loupe"></div><div class="hint">Hover to magnify</div></div>
+ <div class="info"><small id="qtype"></small><h2 id="qname"></h2><div class="pr" id="qpr"></div><div class="rt" id="qrt"></div>
+  <div><h4>Lens options</h4><div class="sw" id="qsw"></div></div>
+  <div><h4>Frame</h4><div id="qdesc" style="font-size:12px;letter-spacing:.14em;line-height:2;color:#a9a39a"></div></div>
+  <div class="rv" id="qrv"></div>
+  <a class="buy" id="qbuy" target="_blank" href="#">Order on WhatsApp</a>
+  <div style="font-size:10px;letter-spacing:.2em;color:#6d675e;text-transform:uppercase" id="qcr"></div></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 window.__err=[];window.onerror=function(m,s,l){window.__err.push(m+' @'+l)};
 var $=function(s){return document.querySelector(s)};
-var MODELS=[
- {id:'aura',name:'AURA 01',type:'Wayfarer',cat:'Bold',style:'way',a:.62,b:.4,rim:.14,metal:false,price:'$340',rt:4.9,rv:1284},
- {id:'orbit',name:'ORBIT 02',type:'Round',cat:'Metal',style:'round',a:.5,b:.5,rim:.04,metal:true,price:'$410',rt:4.8,rv:932},
- {id:'zenith',name:'ZENITH 03',type:'Aviator',cat:'Metal',style:'avi',a:.62,b:.5,rim:.035,metal:true,price:'$450',dbl:true,rt:4.9,rv:2210},
- {id:'velvet',name:'VELVET 04',type:'Cat-eye',cat:'Bold',style:'cat',a:.6,b:.4,rim:.12,metal:false,price:'$380',rt:4.7,rv:645},
- {id:'cube',name:'CUBE 05',type:'Square',cat:'Classic',style:'sq',a:.56,b:.44,rim:.1,metal:false,price:'$320',rt:4.6,rv:518},
- {id:'hexa',name:'HEXA 06',type:'Hexagon',cat:'Metal',style:'hex',a:.52,b:.5,rim:.04,metal:true,price:'$430',rt:4.8,rv:377},
- {id:'bolt',name:'BOLT 07',type:'Sport Shield',cat:'Sport',style:'sh',a:.78,b:.38,rim:.05,metal:false,price:'$290',rt:4.7,rv:1560},
- {id:'brow',name:'BROW 08',type:'Browline',cat:'Classic',style:'brow',a:.6,b:.42,rim:.1,metal:false,price:'$360',rt:4.8,rv:803}
+function px(id,w){return 'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w='+w}
+var LN={Smoke:'#1a1a1d',Amber:'#a8652a',Gradient:'#8d5470',Mirror:'#b9b3a6',Clear:'#bcd0da',Rose:'#b05d7d'};
+var M=[
+ {n:'ZENITH 03',t:'Gold Aviator',cat:'Metal',img:29488636,by:'Alireza Heidarpour',pr:'$450',rt:4.9,rv:2210,len:['Smoke','Amber','Mirror'],d:'Gold-plated titanium. Double bridge. 57mm.'},
+ {n:'ORBIT 02',t:'Round',cat:'Metal',img:3999780,by:'Marina Assis',pr:'$410',rt:4.8,rv:932,len:['Smoke','Gradient','Amber'],d:'Slim round wire in brushed gold. 49mm.'},
+ {n:'ECLIPSE 05',t:'Round Smoke',cat:'Bold',img:11516772,by:'Ruslan Sikunov',pr:'$380',rt:4.7,rv:645,len:['Smoke','Mirror'],d:'Black acetate rim, deep smoke mineral lens. 51mm.'},
+ {n:'VELVET 04',t:'Square',cat:'Bold',img:8570581,by:'Gonzalo Guzm\u00e1n Garc\u00eda',pr:'$340',rt:4.7,rv:518,len:['Gradient','Smoke','Clear'],d:'Chunky square acetate. Rose-tinted option. 54mm.'},
+ {n:'HALO 06',t:'Wire Oval',cat:'Optical',img:3042732,by:'Pao Dayag',pr:'$310',rt:4.6,rv:377,len:['Clear','Smoke'],d:'Feather-light metal oval with blue-light lenses. 52mm.'},
+ {n:'LUNA 07',t:'Round Optical',cat:'Optical',img:2097085,by:'Wallace Chuck',pr:'$290',rt:4.8,rv:1560,len:['Clear','Amber'],d:'Fine round wire, spring hinges. 48mm.'},
+ {n:'ARCHIVE 08',t:'Frame Set',cat:'Bold',img:9011193,by:'Wallace Chuck',pr:'$360',rt:4.8,rv:803,len:['Smoke','Clear','Mirror'],d:'Our black acetate family, three shapes. 50-54mm.'},
+ {n:'ROSE 09',t:'Gradient Round',cat:'Metal',img:10260111,by:'Rujwal Pradhan',pr:'$330',rt:4.6,rv:421,len:['Gradient','Mirror'],d:'Gold wire, pink-to-blue gradient lens. 47mm.'}
 ];
-var REVIEWS=[['Layla M.','Cairo','The reflections on the mirror lens are unreal. Feels like a luxury house piece.'],['Omar K.','Dubai','Light, balanced, and the finish does not show fingerprints. Worth every dollar.'],['Sara A.','Alexandria','Got compliments the same day. The black frame looks sharp on everyone.']];
-var FRAMES=[{n:'Onyx',c:0x050506},{n:'Gold',c:0xc9a24b},{n:'Gunmetal',c:0x6b6f75},{n:'Havana',c:0x4a230d}];
-var LENSES=[{n:'Rose',c:0x6d2a43,m:0,o:.76},{n:'Green G15',c:0x14301b,m:0,o:.82},{n:'Smoke',c:0x0c0c0e,m:0,o:.82},{n:'Amber',c:0x6b3f0c,m:0,o:.78},{n:'Ocean',c:0x0b2c4d,m:0,o:.78},{n:'Mirror',c:0xb9b3a6,m:.95,o:.96}];
-function hex(c){return '#'+('000000'+c.toString(16)).slice(-6)}
-
-/* ---------- glasses builder ---------- */
-function lensPts(m,side){
- var pts=[],N=96,i,t,c,s,x,y,p=1,sg=function(v){return v<0?-1:1};
- p={way:.5,cat:.75,sq:.35,sh:.45,brow:.55,hex:1}[m.style]||1;
- for(i=0;i<N;i++){t=i/N*Math.PI*2;c=Math.cos(t);s=Math.sin(t);
-  x=m.a*sg(c)*Math.pow(Math.abs(c),p);y=m.b*sg(s)*Math.pow(Math.abs(s),p);
-  if(m.style==='hex'){var q=((t%(Math.PI/3))+Math.PI/3)%(Math.PI/3),rr=Math.cos(Math.PI/6)/Math.cos(q-Math.PI/6);x=m.a*rr*c*1.05;y=m.b*rr*s}
-  if(m.style==='sh'&&y<0)y*=.7;
-  if(m.style==='brow'&&y>0){y*=1.1;x*=1.04}
-  if(m.style==='way'&&y>0)x*=1+.07*y/m.b;
-  if(m.style==='avi'&&y<0){x*=1-.28*(-y/m.b);y*=1.12}
-  if(m.style==='cat'){var o=x*side/m.a;if(y>0)y+=.42*m.b*Math.max(0,o)*Math.max(0,o);else y*=.85}
-  pts.push(new THREE.Vector2(x,y));}
- return pts}
-function scalePts(pts,m,r){return pts.map(function(v){return new THREE.Vector2(v.x*(m.a+r)/m.a,v.y*(m.b+r)/m.b)})}
-function buildGlasses(m,fc,lc){
- var g=new THREE.Group(),gap=.12,r=m.rim,mats={};
- mats.frame=new THREE.MeshPhysicalMaterial({color:fc,metalness:m.metal?.95:.05,roughness:m.metal?.28:.22,clearcoat:m.metal?0:1,clearcoatRoughness:.08,envMapIntensity:.7});
- mats.lens=new THREE.MeshPhysicalMaterial({color:lc.c,metalness:lc.m,roughness:.04,transparent:true,opacity:lc.o,envMapIntensity:1.1,clearcoat:1,side:THREE.DoubleSide});
- [-1,1].forEach(function(side){
-  var inner=lensPts(m,side),outer=scalePts(inner,m,r);
-  var sh=new THREE.Shape(outer);var hole=new THREE.Path(inner.slice().reverse());sh.holes.push(hole);
-  var eg=new THREE.ExtrudeGeometry(sh,{depth:m.metal?.05:.11,bevelEnabled:true,bevelSize:.012,bevelThickness:.014,bevelSegments:3,curveSegments:1,steps:1});
-  eg.translate(0,0,m.metal?-.025:-.055);
-  var fm=new THREE.Mesh(eg,mats.frame);
-  var lg=new THREE.ShapeGeometry(new THREE.Shape(inner));
-  var lm=new THREE.Mesh(lg,mats.lens);
-  var cx=side*(m.a+r+gap/2);
-  var u=new THREE.Group();u.add(fm,lm);u.position.x=cx;g.add(u);
-  /* temple */
-  var edge=side*(2*(m.a+r)+gap/2);
-  var th=m.metal?.035:.07,tw=m.metal?.035:.05;
-  var tp=new THREE.Group();tp.position.set(edge,m.b*.45,-.02);tp.rotation.y=side*.05;
-  var arm=new THREE.Mesh(new THREE.BoxGeometry(tw,th,1.7),mats.frame);arm.position.z=-.85;tp.add(arm);
-  var tip=new THREE.Mesh(new THREE.BoxGeometry(tw,th*.9,.45),mats.frame);tip.position.set(0,-.1,-1.82);tip.rotation.x=.5;tp.add(tip);
-  var hinge=new THREE.Mesh(new THREE.SphereGeometry(.04,12,12),new THREE.MeshStandardMaterial({color:0xc9a24b,metalness:1,roughness:.2}));tp.add(hinge);
-  g.add(tp);
- });
- var bl=gap+.14,by=m.b*(m.style==='way'?.5:.42);
- var br=m.metal?new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,bl,12),mats.frame):new THREE.Mesh(new THREE.BoxGeometry(bl,.08,.1),mats.frame);
- br.rotation.z=m.metal?Math.PI/2:0;br.position.y=by;g.add(br);
- if(m.dbl){var b2=br.clone();b2.position.y=m.b*.85;b2.scale.y=1.1;g.add(b2)}
- g.userData.mats=mats;return g}
-
-/* ---------- environment ---------- */
-function envTex(renderer){
- var c=document.createElement('canvas');c.width=1024;c.height=512;var x=c.getContext('2d');
- var gr=x.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#1a1712');gr.addColorStop(.5,'#050505');gr.addColorStop(1,'#0e0c09');x.fillStyle=gr;x.fillRect(0,0,1024,512);
- function box(px,py,w,h,col){x.fillStyle=col;x.fillRect(px,py,w,h)}
- box(120,90,260,70,'#ffffff');box(560,60,120,200,'#fff6e0');box(820,140,150,40,'#c9a24b');box(380,300,200,30,'#7fa8ff');box(0,200,1024,6,'#443a28');box(40,320,90,90,'#ffffff');
- var t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;
- var pm=new THREE.PMREMGenerator(renderer);var rt=pm.fromEquirectangular(t);t.dispose();pm.dispose();return rt.texture}
-function mkStage(canvas,fov){
- var r=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,preserveDrawingBuffer:false});
- r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;r.outputEncoding=THREE.sRGBEncoding;
- var s=new THREE.Scene();s.environment=envTex(r);
- var cam=new THREE.PerspectiveCamera(fov||28,1,.1,50);cam.position.set(0,0,7);
- var l1=new THREE.PointLight(0xc9a24b,1.1,20);l1.position.set(-3,2,3);s.add(l1);
- var l2=new THREE.PointLight(0x7fa8ff,1.6,20);l2.position.set(3,-1,2);s.add(l2);
- var l3=new THREE.DirectionalLight(0xffffff,.9);l3.position.set(0,3,4);s.add(l3);
- function size(){var w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();var f=Math.max(.62,Math.min(1,cam.aspect/1.25));cam.position.z=7/f}
- size();addEventListener('resize',size);
- return{r:r,s:s,cam:cam,size:size}}
-
-/* ---------- thumbnails ---------- */
-var thumbs={};
-try{
- var tc=document.createElement('canvas');tc.width=900;tc.height=560;
- var ts=new THREE.WebGLRenderer({canvas:tc,antialias:true,alpha:true,preserveDrawingBuffer:true});
- ts.toneMapping=THREE.ACESFilmicToneMapping;ts.toneMappingExposure=.95;ts.outputEncoding=THREE.sRGBEncoding;ts.setSize(900,560,false);
- var tsc=new THREE.Scene();tsc.environment=envTex(ts);
- var tcam=new THREE.PerspectiveCamera(28,900/560,.1,50);tcam.position.set(0,0,6.3);
- var a1=new THREE.PointLight(0xc9a24b,1.1,20);a1.position.set(-3,2,3);tsc.add(a1);var a2=new THREE.PointLight(0x7fa8ff,1.6,20);a2.position.set(3,-1,2);tsc.add(a2);var a3=new THREE.DirectionalLight(0xffffff,.9);a3.position.set(0,3,4);tsc.add(a3);
- MODELS.forEach(function(m,i){var g=buildGlasses(m,[0x050506,0xc9a24b,0x6b6f75,0x4a230d,0x050506,0xc9a24b,0x050506,0x4a230d][i],LENSES[[2,3,5,0,4,5,1,2][i]]);g.rotation.set(.12,-.55,0);tsc.add(g);ts.render(tsc,tcam);thumbs[m.id]=tc.toDataURL('image/png');tsc.remove(g)});
- ts.dispose();ts.forceContextLoss&&ts.forceContextLoss();
-}catch(e){window.__err.push('thumbs '+e.message)}
-
-/* ---------- cards ---------- */
-var grid=$('#grid');
-function stars(r){var f=Math.round(r);return '<span class="st">'+'&#9733;'.repeat(f)+'<i>'+'&#9733;'.repeat(5-f)+'</i></span> <b>'+r.toFixed(1)+'</b> <u>('+'RV'+')</u>'}
-function renderCards(cat,anim){
- grid.innerHTML='';
- MODELS.forEach(function(m,i){
-  if(cat!=='All'&&m.cat!==cat)return;
-  var d=document.createElement('div');d.className='card';d.dataset.i=i;
-  d.innerHTML='<div class="no">0'+(i+1)+'</div><div class="badge">'+m.cat+'</div><img alt="'+m.name+'" src="'+(thumbs[m.id]||'')+'"><div class="meta"><div><h3>'+m.name+'</h3><p>'+m.type+' &middot; '+m.price+'</p><div class="rt">'+stars(m.rt).replace('RV',m.rv.toLocaleString())+'</div></div><span>View in 3D</span></div>';
+var R=[['Layla M.','Cairo','The finish is unreal in person. Feels like a luxury house piece.'],['Omar K.','Dubai','Light, balanced and the lens is perfectly clear. Worth every dollar.'],['Sara A.','Alexandria','Got compliments the same day. Fits small faces well.']];
+function stars(r,v){var f=Math.round(r);return '<span class="st">'+'&#9733;'.repeat(f)+'<i>'+'&#9733;'.repeat(5-f)+'</i></span> <b>'+r.toFixed(1)+'</b> <u>('+v.toLocaleString()+')</u>'}
+var grid=$('#grid'),qo=false,qi=0;
+function cards(cat){grid.innerHTML='';
+ M.forEach(function(m,i){if(cat!=='All'&&m.cat!==cat&&m.len.indexOf(cat)<0)return;
+  var d=document.createElement('div');d.className='card';
+  d.innerHTML='<div class="im"><div class="no">0'+(i+1)+'</div><div class="tag">'+m.cat+'</div><img loading="lazy" alt="'+m.n+' '+m.t+'" src="'+px(m.img,700)+'"></div><div class="meta"><div><h3>'+m.n+'</h3><p>'+m.t+'</p><div class="rt">'+stars(m.rt,m.rv)+'</div></div><div class="pr">'+m.pr+'</div></div>';
   grid.appendChild(d);
-  d.addEventListener('mousemove',function(e){var b=d.getBoundingClientRect();d.style.setProperty('--mx',(e.clientX-b.left)+'px');d.style.setProperty('--my',(e.clientY-b.top)+'px');
-   gsap.to(d.querySelector('img'),{rotationY:((e.clientX-b.left)/b.width-.5)*14,rotationX:-((e.clientY-b.top)/b.height-.5)*10,duration:.5,overwrite:'auto'})});
-  d.addEventListener('mouseleave',function(){gsap.to(d.querySelector('img'),{rotationY:0,rotationX:0,duration:.8})});
-  d.addEventListener('click',function(){openViewer(i)});
- });
- if(anim)gsap.fromTo('.card',{y:60,opacity:0},{y:0,opacity:1,duration:.8,stagger:.07,ease:'expo.out'});
- if(window.ScrollTrigger)ScrollTrigger.refresh()}
-['All','Classic','Metal','Bold','Sport'].forEach(function(c,k){var b=document.createElement('button');b.textContent=c;if(!k)b.className='on';b.onclick=function(){[].forEach.call($('#chips').children,function(x){x.className=''});b.className='on';renderCards(c,true)};$('#chips').appendChild(b)});
-renderCards('All');
-
-/* ---------- hero 3D ---------- */
-var heroFaded=false,hero=null,hg=null,prog=0,mx=0,my=0,heroOn=true;
-try{
- hero=mkStage($('#heroCanvas'),28);
- hg=buildGlasses(MODELS[0],FRAMES[0].c,{c:0x2a1c06,m:.9,o:.92});hg.rotation.x=.1;hg.scale.setScalar(.01);hero.s.add(hg);
-}catch(e){window.__err.push('hero '+e.message)}
-addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;gsap.to('#cur',{x:e.clientX,y:e.clientY,duration:.15})});
-var introK={v:0},cur={ry:0,rx:0,sc:0};
-function heroTick(t){
- if(!hero||!heroOn||heroFaded)return;
- var intro=introK.v;
- var ty=-.35+mx*.6+prog*Math.PI*2.0+(1-intro)*Math.PI*2, tx=.1+my*.25+Math.sin(prog*Math.PI)*.25;
- cur.ry+=(ty-cur.ry)*.08;cur.rx+=(tx-cur.rx)*.08;
- var sc=(.55+Math.min(prog*1.4,1)*.55)*intro; if(prog>.72)sc*=1-(prog-.72)*.0;
- hg.rotation.y=cur.ry;hg.rotation.x=cur.rx;hg.scale.setScalar(Math.max(.001,sc*1.25));
- hg.position.x=(prog<.35?0:Math.min(1,(prog-.35)/.2)*(innerWidth<800?0:1.35));hg.position.y=Math.sin(t*.001)*.05;
- hero.r.render(hero.s,hero.cam)}
-
-/* ---------- viewer ---------- */
-var V=null,vg=null,vi=0,vf=0,vl=0,vry=0,vt=0,vdrag=false,vlast=0,vopen=false;
-function vbuild(){
- var m=MODELS[vi];if(vg){V.s.remove(vg)}
- vg=buildGlasses(m,FRAMES[vf].c,LENSES[vl]);vg.scale.setScalar(1.0);V.s.add(vg)}
-function vUpdateLink(){var m=MODELS[vi];$('#vbuy').href='https://wa.me/201033205066?text='+encodeURIComponent('Hi, I want '+m.name+' ('+FRAMES[vf].n+' frame, '+LENSES[vl].n+' lens)')}
-function openViewer(i){
- vi=i;vf=[0,1,2,3,0,1,0,3][i];vl=2;
- if(!V){try{V=mkStage($('#vcanvas'),28);V.cam.position.y=0}catch(e){window.__err.push('viewer '+e.message);return}
-  var c=$('#vcanvas');
-  c.addEventListener('pointerdown',function(e){vdrag=true;vlast=e.clientX;c.setPointerCapture(e.pointerId)});
-  c.addEventListener('pointermove',function(e){if(vdrag){vt+=(e.clientX-vlast)*.012;vlast=e.clientX}});
-  c.addEventListener('pointerup',function(){vdrag=false});}
- var m=MODELS[i];$('#vname').textContent=m.name;$('#vtype').textContent=m.type;$('#vprice').innerHTML=m.price+' &middot; Hand finished';
- var sf=$('#swf');sf.innerHTML='';FRAMES.forEach(function(f,k){var b=document.createElement('button');b.style.background=hex(f.c);b.title=f.n;if(k===vf)b.className='on';b.onclick=function(){vf=k;[].forEach.call(sf.children,function(x,j){x.className=j===k?'on':''});vbuild();vUpdateLink()};sf.appendChild(b)});
- var sl=$('#swl');sl.innerHTML='';LENSES.forEach(function(f,k){var b=document.createElement('button');b.style.background=hex(f.c);b.title=f.n;if(k===vl)b.className='on';b.onclick=function(){vl=k;[].forEach.call(sl.children,function(x,j){x.className=j===k?'on':''});vbuild();vUpdateLink()};sl.appendChild(b)});
- var rv=REVIEWS[i%3];$('#vrev').innerHTML='<span class="st">&#9733;&#9733;&#9733;&#9733;&#9733; '+m.rt.toFixed(1)+' &middot; '+m.rv.toLocaleString()+' reviews</span><div class="q">&ldquo;'+rv[2]+'&rdquo;</div><small>'+rv[0]+' &middot; '+rv[1]+' &middot; Verified buyer</small>';
- vbuild();vUpdateLink();vt=0;vry=-6;
- vopen=true;heroOn=false;lenis.stop();
- var v=$('#viewer');v.style.visibility='visible';
- gsap.fromTo(v,{opacity:0},{opacity:1,duration:.6});
- vg.scale.setScalar(.001);gsap.to(vg.scale,{x:1,y:1,z:1,duration:1.6,ease:'expo.out'});
- gsap.fromTo(vg.position,{y:-1.2},{y:.35,duration:1.6,ease:'expo.out'});
- gsap.fromTo('#viewer .info > *,#viewer .opts > *,#vrev',{y:40,opacity:0},{y:0,opacity:1,duration:1,stagger:.06,ease:'power3.out',delay:.3});
- V.size()}
-function closeViewer(){gsap.to('#viewer',{opacity:0,duration:.5,onComplete:function(){$('#viewer').style.visibility='hidden';vopen=false;heroOn=true;lenis.start()}})}
-$('#vclose').onclick=closeViewer;addEventListener('keydown',function(e){if(e.key==='Escape'&&vopen)closeViewer()});
-function vTick(){if(!vopen||!V||!vg)return;
- if(!vdrag)vt+=.007;vry+=(vt-vry)*.1;vg.rotation.y=vry;vg.rotation.x=.12+Math.sin(vry*.5)*.04;V.r.render(V.s,V.cam)}
-
-/* ---------- details ---------- */
+  var im=d.querySelector('.im');
+  im.addEventListener('mousemove',function(e){var b=im.getBoundingClientRect();im.style.setProperty('--mx',(e.clientX-b.left)+'px');im.style.setProperty('--my',(e.clientY-b.top)+'px')});
+  d.addEventListener('click',function(){openQ(i)})});
+ if(grid.children.length)gsap.fromTo('.card',{y:50,opacity:0},{y:0,opacity:1,duration:.8,stagger:.06,ease:'expo.out',clearProps:'transform'});
+ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},50)}
+['All','Metal','Bold','Optical'].forEach(function(c,k){var b=document.createElement('button');b.textContent=c;if(!k)b.className='on';b.onclick=function(){[].forEach.call($('#chips').querySelectorAll('button'),function(x){x.className=''});b.className='on';cards(c)};$('#chips').appendChild(b)});
+cards('All');
+/* quick view with loupe */
+var pic=$('#qpic'),loupe=$('#loupe'),qimg=$('#qimg');
+pic.addEventListener('mousemove',function(e){var b=pic.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;loupe.style.left=x+'px';loupe.style.top=y+'px';
+ var z=2.4,ir=qimg.getBoundingClientRect();loupe.style.backgroundImage='url('+qimg.dataset.big+')';loupe.style.backgroundSize=(b.width*z)+'px '+(b.height*z)+'px';loupe.style.backgroundPosition=(-(x*z-85))+'px '+(-(y*z-85))+'px'});
+function openQ(i){qi=i;var m=M[i];qo=true;lenis.stop();
+ qimg.src=px(m.img,1200);qimg.dataset.big=px(m.img,2000);qimg.alt=m.n;
+ $('#qtype').textContent=m.t+' \u00b7 '+m.cat;$('#qname').textContent=m.n;$('#qpr').textContent=m.pr;$('#qrt').innerHTML=stars(m.rt,m.rv)+' reviews';
+ $('#qsw').innerHTML=m.len.map(function(l){return '<span><i style="background:'+LN[l]+'"></i>'+l+'</span>'}).join('');
+ $('#qdesc').textContent=m.d;var r=R[i%3];$('#qrv').innerHTML='\u201c'+r[2]+'\u201d<small>'+r[0]+' \u00b7 '+r[1]+' \u00b7 Verified buyer</small>';
+ $('#qbuy').href='https://wa.me/201033205066?text='+encodeURIComponent('Hi, I want '+m.n+' ('+m.t+')');
+ $('#qcr').textContent='Photo: '+m.by+' / Pexels';
+ var q=$('#qv');q.style.visibility='visible';gsap.fromTo(q,{opacity:0},{opacity:1,duration:.5});
+ gsap.fromTo(qimg,{scale:1.25},{scale:1,duration:1.4,ease:'expo.out'});
+ gsap.fromTo('#qv .info > *',{y:40,opacity:0},{y:0,opacity:1,duration:.9,stagger:.07,ease:'power3.out',delay:.2})}
+function closeQ(){gsap.to('#qv',{opacity:0,duration:.4,onComplete:function(){$('#qv').style.visibility='hidden';qo=false;lenis.start()}})}
+$('#qx').onclick=closeQ;
+addEventListener('keydown',function(e){if(!qo)return;if(e.key==='Escape')closeQ();if(e.key==='ArrowRight')openQ((qi+1)%M.length);if(e.key==='ArrowLeft')openQ((qi+M.length-1)%M.length)});
+/* details */
 var curEl=$('#cur');
-document.addEventListener('mouseover',function(e){var c=e.target.closest&&e.target.closest('.card,.btn,.wa,.chips button,.buy,#vclose,.sw button');
+addEventListener('mousemove',function(e){gsap.to(curEl,{x:e.clientX,y:e.clientY,duration:.15})});
+document.addEventListener('mouseover',function(e){var c=e.target.closest&&e.target.closest('.card,.btn,.wa,.chips button,#qx,.buy');
  if(!c){curEl.style.width='14px';curEl.style.height='14px';curEl.textContent='';return}
- if(c.classList.contains('card')){curEl.style.width='84px';curEl.style.height='84px';curEl.textContent='VIEW 3D'}else{curEl.style.width='36px';curEl.style.height='36px';curEl.textContent=''}});
+ if(c.classList.contains('card')){curEl.style.width='80px';curEl.style.height='80px';curEl.textContent='LOOK'}else{curEl.style.width='34px';curEl.style.height='34px';curEl.textContent=''}});
 addEventListener('scroll',function(){var h=document.documentElement;gsap.set('#bar',{scaleX:h.scrollTop/(h.scrollHeight-innerHeight)})});
 var ot=document.title;document.addEventListener('visibilitychange',function(){document.title=document.hidden?'Your frames are waiting...':ot});
-addEventListener('keydown',function(e){if(!vopen)return;if(e.key==='ArrowRight')openViewer((vi+1)%MODELS.length);if(e.key==='ArrowLeft')openViewer((vi+MODELS.length-1)%MODELS.length)});
-$('#vcanvas').addEventListener('dblclick',function(){vt=0});
-/* ---------- scroll ---------- */
+/* scroll */
 gsap.registerPlugin(ScrollTrigger);
 var lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);
-gsap.ticker.add(function(t){lenis.raf(t*1000);heroTick(t*1000);vTick()});gsap.ticker.lagSmoothing(0);
+gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();lenis.scrollTo(a.getAttribute('href'))})});
-ScrollTrigger.create({trigger:'#hw',start:'top top',end:'bottom bottom',scrub:true,onUpdate:function(s){
- prog=s.progress;
- gsap.set('#big',{opacity:Math.max(0,1-prog*3.2),y:-prog*160});
- gsap.set('#t2',{opacity:Math.min(1,Math.max(0,(prog-.38)*5))*(prog>.85?Math.max(0,1-(prog-.85)*7):1),x:Math.min(0,(prog-.45)*-0)});
- gsap.set('#t3',{opacity:Math.min(1,Math.max(0,(prog-.55)*5))*(prog>.85?Math.max(0,1-(prog-.85)*7):1)});
-}});
-/* hero canvas fade after hero */
-ScrollTrigger.create({trigger:'#man',start:'top 80%',end:'top 20%',scrub:true,onUpdate:function(s){gsap.set('#heroCanvas',{opacity:1-s.progress});heroFaded=s.progress>=1}});
-/* manifesto */
-var mtxt='We do not make glasses. We make <em>silhouettes</em> that arrive before you do. Black acetate, titanium, and <em>nothing</em> you do not need.';
-var mh='';mtxt.split(' ').forEach(function(w){mh+='<span class="w"><span>'+w+'</span></span> '});
-$('#man').innerHTML=mh;
-gsap.from('#man .w span',{yPercent:110,rotate:6,opacity:0,duration:1.2,stagger:.04,ease:'expo.out',scrollTrigger:{trigger:'#man',start:'top 70%'}});
-gsap.from('.card',{y:120,opacity:0,immediateRender:false,duration:1.2,stagger:.15,ease:'expo.out',scrollTrigger:{trigger:'#grid',start:'top 80%'}});
-gsap.from('.coll h2',{y:80,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.coll h2',start:'top 85%'}});
-document.querySelectorAll('.stats b').forEach(function(b){var o={v:0};gsap.to(o,{v:+b.dataset.n,duration:2.2,ease:'power3.out',scrollTrigger:{trigger:b,start:'top 85%'},onUpdate:function(){b.textContent=Math.round(o.v)}})});
-gsap.from('.stats div',{y:60,opacity:0,duration:1,stagger:.15,scrollTrigger:{trigger:'.stats',start:'top 80%'}});
-gsap.from('.cta h2,.cta .btn',{y:80,opacity:0,duration:1.2,stagger:.2,ease:'expo.out',scrollTrigger:{trigger:'.cta',start:'top 75%'}});
-gsap.to('.marq',{x:'-=200',scrollTrigger:{trigger:'#craft',scrub:1}});
+gsap.to('#hbg',{yPercent:12,scale:1.12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.editorial .ph img',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.editorial',start:'top bottom',end:'bottom top',scrub:true}});
+var mt='We do not make glasses. We make <em>silhouettes</em> that arrive before you do. Black acetate, gold wire, and <em>nothing</em> you do not need.';
+var mh='';mt.split(' ').forEach(function(w){mh+='<span class="w"><span>'+w+'</span></span> '});$('#man').innerHTML=mh;
+gsap.from('#man .w span',{yPercent:110,rotate:6,duration:1.2,stagger:.04,ease:'expo.out',immediateRender:false,scrollTrigger:{trigger:'#man',start:'top 70%'}});
+gsap.from('.coll h2',{y:80,opacity:0,duration:1.2,ease:'expo.out',immediateRender:false,scrollTrigger:{trigger:'.coll h2',start:'top 90%'}});
+gsap.from('.lg div',{y:60,opacity:0,duration:1,stagger:.12,immediateRender:false,scrollTrigger:{trigger:'.lg',start:'top 85%'}});
+gsap.from('.editorial .tx > *',{y:50,opacity:0,duration:1,stagger:.12,immediateRender:false,scrollTrigger:{trigger:'.editorial .tx',start:'top 75%'}});
+document.querySelectorAll('.stats b').forEach(function(b){var o={v:0};gsap.to(o,{v:+b.dataset.n,duration:2.2,ease:'power3.out',scrollTrigger:{trigger:b,start:'top 90%'},onUpdate:function(){b.textContent=Math.round(o.v)}})});
+gsap.from('.cta h2,.cta .btn',{y:80,opacity:0,duration:1.2,stagger:.2,ease:'expo.out',immediateRender:false,scrollTrigger:{trigger:'.cta',start:'top 80%'}});
+gsap.to('.marq',{x:'-=200',scrollTrigger:{trigger:'.craft',scrub:1}});
 var btn=$('#ctab');btn.addEventListener('mousemove',function(e){var b=btn.getBoundingClientRect();gsap.to(btn,{x:(e.clientX-b.left-b.width/2)*.3,y:(e.clientY-b.top-b.height/2)*.4,duration:.4})});
 btn.addEventListener('mouseleave',function(){gsap.to(btn,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)'})});
-
-/* ---------- preloader ---------- */
+/* preloader */
 var pn={v:0},done=false;
 function finish(){if(done)return;done=true;
  gsap.to('#pre',{yPercent:-100,duration:1.1,ease:'expo.inOut',onComplete:function(){$('#pre').style.display='none'}});
- gsap.to(introK,{v:1,duration:2.6,ease:'expo.out',delay:.5});
+ gsap.from('.hero h1 span i',{yPercent:110,duration:1.6,stagger:.15,delay:.6,ease:'expo.out'});
+ gsap.from('.hero .sub,.hero .scroll',{opacity:0,y:30,duration:1.2,delay:1.3});
  gsap.from('nav > *',{y:-30,opacity:0,duration:1,stagger:.1,delay:.8});
- gsap.from('.hero .big',{opacity:0,scale:1.15,duration:2,delay:.6,ease:'expo.out'});
- gsap.from('.hero .sub,.hero .scroll',{opacity:0,y:30,duration:1.2,delay:1.4})}
-gsap.to(pn,{v:100,duration:1.6,ease:'power2.inOut',onUpdate:function(){$('#pn').textContent=Math.round(pn.v)},onComplete:finish});
+ gsap.from('#hbg',{scale:1.3,duration:2.4,ease:'expo.out'})}
+gsap.to(pn,{v:100,duration:1.4,ease:'power2.inOut',onUpdate:function(){$('#pn').textContent=Math.round(pn.v)},onComplete:finish});
 setTimeout(finish,5000);
 </script>
 </body></html>
