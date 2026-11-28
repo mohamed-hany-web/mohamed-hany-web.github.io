@@ -172,7 +172,7 @@ function lensPts(m,side){
 function scalePts(pts,m,r){return pts.map(function(v){return new THREE.Vector2(v.x*(m.a+r)/m.a,v.y*(m.b+r)/m.b)})}
 function buildGlasses(m,fc,lc){
  var g=new THREE.Group(),gap=.12,r=m.rim,mats={};
- mats.frame=new THREE.MeshPhysicalMaterial({color:fc,metalness:m.metal?.95:.05,roughness:m.metal?.28:.22,clearcoat:m.metal?0:1,clearcoatRoughness:.08,envMapIntensity:.55});
+ mats.frame=new THREE.MeshPhysicalMaterial({color:fc,metalness:m.metal?.95:.05,roughness:m.metal?.28:.22,clearcoat:m.metal?0:1,clearcoatRoughness:.08,envMapIntensity:.9});
  mats.lens=new THREE.MeshPhysicalMaterial({color:lc.c,metalness:lc.m,roughness:.04,transparent:true,opacity:lc.o,envMapIntensity:1.1,clearcoat:1,side:THREE.DoubleSide});
  [-1,1].forEach(function(side){
   var inner=lensPts(m,side),outer=scalePts(inner,m,r);
@@ -209,12 +209,12 @@ function envTex(renderer){
  var pm=new THREE.PMREMGenerator(renderer);var rt=pm.fromEquirectangular(t);t.dispose();pm.dispose();return rt.texture}
 function mkStage(canvas,fov){
  var r=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,preserveDrawingBuffer:false});
- r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;r.outputEncoding=THREE.sRGBEncoding;
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;r.outputEncoding=THREE.sRGBEncoding;
  var s=new THREE.Scene();s.environment=envTex(r);
  var cam=new THREE.PerspectiveCamera(fov||28,1,.1,50);cam.position.set(0,0,7);
- var l1=new THREE.PointLight(0xc9a24b,.9,20);l1.position.set(-3,2,3);s.add(l1);
- var l2=new THREE.PointLight(0x7fa8ff,.5,20);l2.position.set(3,-1,2);s.add(l2);
- var l3=new THREE.DirectionalLight(0xffffff,.35);l3.position.set(0,3,4);s.add(l3);
+ var l1=new THREE.PointLight(0xc9a24b,3,20);l1.position.set(-3,2,3);s.add(l1);
+ var l2=new THREE.PointLight(0x7fa8ff,1.6,20);l2.position.set(3,-1,2);s.add(l2);
+ var l3=new THREE.DirectionalLight(0xffffff,.9);l3.position.set(0,3,4);s.add(l3);
  function size(){var w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();var f=Math.min(1,cam.aspect/1.25);cam.position.z=7/f}
  size();addEventListener('resize',size);
  return{r:r,s:s,cam:cam,size:size}}
@@ -227,7 +227,7 @@ try{
  ts.toneMapping=THREE.ACESFilmicToneMapping;ts.toneMappingExposure=.95;ts.outputEncoding=THREE.sRGBEncoding;ts.setSize(900,560,false);
  var tsc=new THREE.Scene();tsc.environment=envTex(ts);
  var tcam=new THREE.PerspectiveCamera(28,900/560,.1,50);tcam.position.set(0,0,8.2);
- var a1=new THREE.PointLight(0xc9a24b,.9,20);a1.position.set(-3,2,3);tsc.add(a1);var a2=new THREE.PointLight(0x7fa8ff,.5,20);a2.position.set(3,-1,2);tsc.add(a2);var a3=new THREE.DirectionalLight(0xffffff,.35);a3.position.set(0,3,4);tsc.add(a3);
+ var a1=new THREE.PointLight(0xc9a24b,3,20);a1.position.set(-3,2,3);tsc.add(a1);var a2=new THREE.PointLight(0x7fa8ff,1.6,20);a2.position.set(3,-1,2);tsc.add(a2);var a3=new THREE.DirectionalLight(0xffffff,.9);a3.position.set(0,3,4);tsc.add(a3);
  MODELS.forEach(function(m,i){var g=buildGlasses(m,[0x0a0a0b,0xc9a24b,0x6b6f75,0x4a230d,0x0a0a0b,0xc9a24b,0x0a0a0b,0x4a230d][i],LENSES[[2,3,5,0,4,5,1,2][i]]);g.rotation.set(.12,-.55,0);tsc.add(g);ts.render(tsc,tcam);thumbs[m.id]=tc.toDataURL('image/png');tsc.remove(g)});
  ts.dispose();ts.forceContextLoss&&ts.forceContextLoss();
 }catch(e){window.__err.push('thumbs '+e.message)}
@@ -253,7 +253,7 @@ function renderCards(cat){
 renderCards('All');
 
 /* ---------- hero 3D ---------- */
-var hero=null,hg=null,prog=0,mx=0,my=0,heroOn=true;
+var heroFaded=false,hero=null,hg=null,prog=0,mx=0,my=0,heroOn=true;
 try{
  hero=mkStage($('#heroCanvas'),28);
  hg=buildGlasses(MODELS[0],FRAMES[0].c,{c:0x2a1c06,m:.9,o:.92});hg.rotation.x=.1;hg.scale.setScalar(.01);hero.s.add(hg);
@@ -261,7 +261,7 @@ try{
 addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;gsap.to('#cur',{x:e.clientX,y:e.clientY,duration:.15})});
 var introK={v:0},cur={ry:0,rx:0,sc:0};
 function heroTick(t){
- if(!hero||!heroOn)return;
+ if(!hero||!heroOn||heroFaded)return;
  var intro=introK.v;
  var ty=-.35+mx*.6+prog*Math.PI*2.0+(1-intro)*Math.PI*2, tx=.1+my*.25+Math.sin(prog*Math.PI)*.25;
  cur.ry+=(ty-cur.ry)*.08;cur.rx+=(tx-cur.rx)*.08;
@@ -321,7 +321,7 @@ ScrollTrigger.create({trigger:'#hw',start:'top top',end:'bottom bottom',scrub:tr
  gsap.set('#t3',{opacity:Math.min(1,Math.max(0,(prog-.55)*5))*(prog>.85?Math.max(0,1-(prog-.85)*7):1)});
 }});
 /* hero canvas fade after hero */
-ScrollTrigger.create({trigger:'#man',start:'top 80%',end:'top 20%',scrub:true,onUpdate:function(s){gsap.set('#heroCanvas',{opacity:1-s.progress})}});
+ScrollTrigger.create({trigger:'#man',start:'top 80%',end:'top 20%',scrub:true,onUpdate:function(s){gsap.set('#heroCanvas',{opacity:1-s.progress});heroFaded=s.progress>=1}});
 /* manifesto */
 var mtxt='We do not make glasses. We make <em>silhouettes</em> that arrive before you do. Black acetate, titanium, and <em>nothing</em> you do not need.';
 var mh='';mtxt.split(' ').forEach(function(w){mh+='<span class="w"><span>'+w+'</span></span> '});
