@@ -80,7 +80,7 @@ nav.solid{background:rgba(15,36,33,.92);backdrop-filter:blur(14px);box-shadow:0 
 .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 34px;border-radius:50px;font-size:1rem;font-weight:700;border:1px solid transparent;transition:.45s;position:relative;overflow:hidden}
 .btn.gold{background:linear-gradient(135deg,var(--gold),#8f6f3a);color:#fff;box-shadow:0 10px 34px rgba(176,141,79,.45)}
 .btn.gold:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(176,141,79,.6)}
-.btn.ghost{border-color:rgba(242,233,215,.5);color:var(--cream);backdrop-filter:blur(6px)}
+.btn.ghost{border-color:rgba(242,233,215,.55);color:var(--cream);background:rgba(15,36,33,.6);backdrop-filter:blur(8px)}
 .btn.ghost:hover{border-color:var(--gold-l);color:var(--gold-l);transform:translateY(-3px)}
 .btn .sh{position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite;pointer-events:none}
 @keyframes shine{0%,60%{right:130%}100%{right:-60%}}
@@ -543,4 +543,4 @@ $('#logo').addEventListener('click',e=>{e.preventDefault();
     document.body.appendChild(s);setTimeout(()=>s.remove(),900)}});
 </script>
 </body>
-</html>
+  </html>
